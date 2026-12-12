@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ytool Pro — Free Ad-Free YouTube, Instagram &amp; TikTok Downloader, 128k Playlist MP3 &amp; Editor Toolkit</title>
+  <meta name="description" content="ytool Pro: ad-free toolkit for video editors. Download YouTube, Instagram &amp; TikTok audio (128k-320k MP3, WAV), MP4 &amp; muted B-Roll clips with trimming, batch convert NCS playlists to 128k MP3 ZIP, inspect HD thumbnails, search comments, and export .SRT subtitles." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#29b6f6" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta property="og:site_name" content="ytool Pro" />
+  <meta property="og:title" content="ytool Pro — Ad-Free YouTube, Instagram &amp; TikTok Downloader &amp; Creator Kit" />
+  <meta property="og:description" content="Download YouTube, Instagram &amp; TikTok audio/video, batch convert playlists to 128k MP3, search comments, grab HD thumbnails, and extract SRT transcripts with zero ads." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ytool Pro — Creator &amp; Video Editor Toolkit" />
+  <meta name="twitter:description" content="Ad-free YouTube, Instagram &amp; TikTok downloader, 128k playlist MP3 converter, HD thumbnail grabber, comment search, and SRT extractor." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ytool Pro",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows, macOS, Linux, Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Ad-free video editor material toolkit: YouTube, Instagram, and TikTok downloader, batch playlist to 128k MP3 converter, media viewer, HD thumbnail grabber, comment search, and SRT transcript extractor."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I download a full YouTube playlist as 128 kbps MP3?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Open the Playlist 128k tab, paste your YouTube playlist URL, click Load Playlist or Download 128k MP3, and download your tracks individually or as a single ZIP file." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms does ytool Pro support?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ytool Pro supports YouTube, Instagram Reels/Posts, and TikTok for MP3/WAV audio, MP4 video, muted B-Roll clips, and HD thumbnail inspection." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download only a trimmed clip or muted B-Roll for editing?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. In the Downloader tab, select Muted B-Roll or Video MP4 and enter Start and End timestamps (such as 0:15 to 0:45) before clicking Download." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I export subtitles or search video comments?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use the Comments tab to fetch and search up to 500 comments by keyword or timestamp, or open the Transcript & SRT tab to export timeline-ready .SRT files." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "shore-navy": "#fff5d6",
+            "shore-panel": "#cbeff4",
+            "shore-deep": "#e9fafb",
+            "sand-gold": "#fbbf24",
+            "coral": "#fb7185",
+            "seafoam": "#2dd4bf",
+            "lagoon": "#38bdf8",
+            "shell-cream": "#fffbeb",
+            "ocean-ink": "#083344",
+            "ocean-teal": "#0b5563",
+            "ocean-muted": "#2d5f6e"
+          },
+          fontFamily: {
+            pixel: ["'Press Start 2P'", "monospace"],
+            silk: ["'Silkscreen'", "monospace"],
+            mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
+            sans: ["'Inter'", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    #beachCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .pixel-box {
+      background-color: rgba(255, 245, 214, 0.94);
+      border: 3px solid #0e7490;
+      box-shadow: 4px 4px 0 #083344;
+    }
+    .pixel-box-gold {
+      background-color: rgba(254, 240, 189, 0.96);
+      border: 3px solid #d97706;
+      box-shadow: 4px 4px 0 #083344;
+    }
+    .pixel-inset {
+      border: 2px solid #0e7490;
+      box-shadow: inset 2px 2px 0 rgba(14, 116, 144, 0.22);
+    }
+    .pixel-btn {
+      border: 2px solid #083344;
+      box-shadow: 3px 3px 0 #083344;
+      transition: transform 0.08s, box-shadow 0.08s, filter 0.12s;
+    }
+    .pixel-btn:hover:not(:disabled) { filter: brightness(1.05); }
+    .pixel-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #083344;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #d5f3f6; }
+    ::-webkit-scrollbar-thumb { background: #0e7490; border: 1px solid #d5f3f6; }
+    ::-webkit-scrollbar-thumb:hover { background: #0b5563; }
+    mark.hl { background: rgba(251, 191, 36, 0.55); color: #083344; padding: 0 2px; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-toast { animation: toastIn 0.15s ease-out; }
+  </style>
+</head>
+<body class="bg-[#7dd3fc] text-ocean-ink font-sans text-[13.5px] min-h-screen antialiased selection:bg-sand-gold/40 selection:text-ocean-ink overflow-x-hidden">
+
+  <!-- Animated Pixel-Art Beach / Shore Canvas -->
+  <canvas id="beachCanvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+
+  <!-- Foreground App Layer (no z-index trap so header z-30 stays clickable above Beach View canvas z-20) -->
+  <div class="relative min-h-screen flex flex-col">
+
+    <!-- Top Pixel Bar -->
+    <header class="sticky top-0 z-30 bg-[#0b5563]/95 backdrop-blur-sm border-b-[3px] border-[#063945] px-4 sm:px-6 py-2.5 text-shell-cream">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-sand-gold border-2 border-[#050a14] shadow-[2px_2px_0_#050a14] flex items-center justify-center text-ocean-ink">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <rect x="3" y="2" width="2" height="12"/>
+              <rect x="5" y="4" width="2" height="8"/>
+              <rect x="7" y="5" width="2" height="6"/>
+              <rect x="9" y="6" width="2" height="4"/>
+              <rect x="11" y="7" width="2" height="2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-pixel text-[14px] text-sand-gold tracking-wide drop-shadow-[2px_2px_0_#050a14]">ytool</span>
+              <span id="editionBadge" class="font-silk text-[10px] px-1.5 py-0.5 bg-sand-gold text-ocean-ink border border-[#050a14] font-bold">PRO • AD-FREE</span>
+            </div>
+            <p class="font-mono text-[11px] text-cyan-100 hidden sm:block">YT • IG • TikTok Downloader &amp; Creator Kit</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#083344]/90 border-2 border-[#164e63] font-mono text-[11px] text-seafoam">
+            <span class="w-2 h-2 bg-seafoam inline-block animate-pulse"></span>
+            yt-dlp + FFmpeg
+          </span>
+          <button id="beachToggleBtn" type="button" class="pixel-btn bg-lagoon text-ocean-ink font-silk text-[11px] font-bold px-3 py-1.5">
+            Beach View
+          </button>
+          <button id="topOpenFolderBtn" type="button" class="pixel-btn bg-sand-gold text-ocean-ink font-silk text-[11px] font-bold px-3 py-1.5">
+            Downloads
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Open Beach Showcase Spacer (shows sunny clouds, green island, turquoise surf, beach ball, crabs, shells, bucket, and "ytool" in sand) -->
+    <div id="beachShowcase" class="h-56 sm:h-64 w-full flex items-end justify-end px-5 pb-2 pointer-events-none">
+      <span class="font-silk text-[10px] px-2 py-0.5 bg-[#0b5563]/90 border border-[#083344] text-shell-cream">
+        Sunny Shore • Click "Beach View" to Draw in Sand
+      </span>
+    </div>
+
+    <!-- Main Pixel Workspace -->
+    <main id="workspaceShell" class="relative z-10 w-full max-w-5xl mx-auto px-3 sm:px-5 pb-14 space-y-4 transition-opacity duration-200">
+
+      <!-- Free Edition Laptop Fund Banner (hidden in Pro $2 build) -->
+      <div id="donateBanner" class="hidden pixel-box-gold bg-[#fef0bd]/95 backdrop-blur-sm px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="inline-flex items-center justify-center w-7 h-7 bg-sand-gold text-ocean-ink border-2 border-[#050a14] font-pixel text-[11px] shrink-0">$1</span>
+          <p id="donateMessageText" class="font-silk text-[12px] text-ocean-ink leading-snug">
+            donate 1 doller for me to buy a good laptop in this godforsaken economy😢
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="donateActionBtn" type="button" class="pixel-btn bg-sand-gold text-ocean-ink font-silk text-[11px] font-bold px-3 py-1.5">
+            Support $1 / Pro ($2)
+          </button>
+        </div>
+      </div>
+
+      <!-- Pixel Navigation Tabs -->
+      <nav class="pixel-box bg-shore-navy/95 backdrop-blur-sm p-2 flex flex-wrap gap-2" aria-label="ytool tools">
+        <button type="button" data-tab="single" class="nav-item pixel-btn flex-1 min-w-[140px] px-3 py-2 font-silk text-[11.5px] font-bold bg-sand-gold text-ocean-ink">
+          Downloader
+        </button>
+        <button type="button" data-tab="playlist" class="nav-item pixel-btn flex-1 min-w-[140px] px-3 py-2 font-silk text-[11.5px] font-bold bg-shore-panel text-ocean-ink hover:bg-[#b5e8ef]">
+          Playlist 128k
+        </button>
+        <button type="button" data-tab="viewer" class="nav-item pixel-btn flex-1 min-w-[140px] px-3 py-2 font-silk text-[11.5px] font-bold bg-shore-panel text-ocean-ink hover:bg-[#b5e8ef]">
+          Viewer &amp; Art
+        </button>
+        <button type="button" data-tab="comments" class="nav-item pixel-btn flex-1 min-w-[140px] px-3 py-2 font-silk text-[11.5px] font-bold bg-shore-panel text-ocean-ink hover:bg-[#b5e8ef]">
+          Comments
+        </button>
+        <button type="button" data-tab="subtitles" class="nav-item pixel-btn flex-1 min-w-[140px] px-3 py-2 font-silk text-[11.5px] font-bold bg-shore-panel text-ocean-ink hover:bg-[#b5e8ef]">
+          Transcript &amp; SRT
+        </button>
+      </nav>
+
+      <!-- TAB 1: MEDIA DOWNLOADER -->
+      <section id="tab-single" class="tab-panel space-y-4">
+        <div class="pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h1 class="font-pixel text-[12px] sm:text-[13px] text-ocean-teal">MEDIA DOWNLOADER</h1>
+              <p class="text-[12px] text-ocean-muted mt-1">YouTube, Instagram &amp; TikTok • 128k MP3 / WAV / MP4 / Muted B-Roll + Clip Trim</p>
+            </div>
+            <span id="singlePlatformChip" class="font-silk text-[10.5px] px-2.5 py-1 bg-shore-deep border-2 border-[#0e7490] text-ocean-muted">
+              AUTO DETECT
+            </span>
+          </div>
+
+          <!-- URL Input -->
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="singleUrlInput" type="text" placeholder="Paste YouTube, Instagram Reel/Post, or TikTok URL..." class="pixel-inset flex-1 bg-shore-deep text-ocean-ink font-mono text-[12.5px] px-3.5 py-2.5 placeholder:text-[#4b7c8a] focus:outline-none focus:border-sand-gold" />
+            <div class="flex gap-2">
+              <button id="singlePasteBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[11.5px] px-3.5 py-2.5">
+                Paste
+              </button>
+              <button id="singleDownloadBtn" type="button" class="pixel-btn bg-seafoam text-ocean-ink font-silk text-[12px] font-bold px-5 py-2.5 disabled:opacity-45">
+                Download
+              </button>
+            </div>
+          </div>
+
+          <div id="singleErrorBanner" class="hidden p-3 bg-rose-100 border-2 border-coral text-rose-900 font-mono text-[12px]"></div>
+
+          <!-- 4 Pixel Mode Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="modeCardGroup">
+            <button type="button" data-mode="audio" data-afmt="mp3" class="mode-card pixel-box-gold bg-[#fde68a] p-3 text-left transition-colors">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-silk text-[12px] font-bold text-[#9a3412]">AUDIO MP3</span>
+                <span class="mode-check font-pixel text-[9px] text-[#047857]">ON</span>
+              </div>
+              <div class="text-[11.5px] text-ocean-ink">128k default • Music &amp; SFX</div>
+            </button>
+
+            <button type="button" data-mode="audio" data-afmt="wav" class="mode-card pixel-box bg-shore-panel/95 hover:bg-[#b5e8ef] p-3 text-left transition-colors">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-silk text-[12px] font-bold text-ocean-ink">AUDIO WAV</span>
+                <span class="mode-check hidden font-pixel text-[9px] text-[#047857]">ON</span>
+              </div>
+              <div class="text-[11.5px] text-ocean-muted">Uncompressed editing audio</div>
+            </button>
+
+            <button type="button" data-mode="video" data-afmt="mp3" class="mode-card pixel-box bg-shore-panel/95 hover:bg-[#b5e8ef] p-3 text-left transition-colors">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-silk text-[12px] font-bold text-ocean-ink">VIDEO MP4</span>
+                <span class="mode-check hidden font-pixel text-[9px] text-[#047857]">ON</span>
+              </div>
+              <div class="text-[11.5px] text-ocean-muted">Video + Audio up to 1080p+</div>
+            </button>
+
+            <button type="button" data-mode="broll" data-afmt="mp3" class="mode-card pixel-box bg-shore-panel/95 hover:bg-[#b5e8ef] p-3 text-left transition-colors">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-silk text-[12px] font-bold text-ocean-ink">MUTED B-ROLL</span>
+                <span class="mode-check hidden font-pixel text-[9px] text-[#047857]">ON</span>
+              </div>
+              <div class="text-[11.5px] text-ocean-muted">Silent MP4 for edit timelines</div>
+            </button>
+          </div>
+
+          <!-- Quality / Bitrate Pills + Cover Art -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div id="singleBitrateField" class="flex flex-wrap items-center gap-2">
+              <span class="font-silk text-[10.5px] text-ocean-teal">BITRATE:</span>
+              <div id="bitratePills" class="flex flex-wrap gap-1.5">
+                <button type="button" data-val="128" class="q-pill pixel-btn bg-lagoon text-ocean-ink font-mono text-[11px] font-bold px-2.5 py-1">128k (Default)</button>
+                <button type="button" data-val="192" class="q-pill pixel-btn bg-shore-panel text-ocean-ink font-mono text-[11px] px-2.5 py-1">192k</button>
+                <button type="button" data-val="256" class="q-pill pixel-btn bg-shore-panel text-ocean-ink font-mono text-[11px] px-2.5 py-1">256k</button>
+                <button type="button" data-val="320" class="q-pill pixel-btn bg-shore-panel text-ocean-ink font-mono text-[11px] px-2.5 py-1">320k</button>
+              </div>
+            </div>
+
+            <div id="singleQualityField" class="hidden flex-wrap items-center gap-2">
+              <span class="font-silk text-[10.5px] text-ocean-teal">QUALITY:</span>
+              <div id="qualityPills" class="flex flex-wrap gap-1.5">
+                <button type="button" data-val="best" class="q-pill pixel-btn bg-shore-panel text-ocean-ink font-mono text-[11px] px-2.5 py-1">Best</button>
+                <button type="button" data-val="1080" class="q-pill pixel-btn bg-lagoon text-ocean-ink font-mono text-[11px] font-bold px-2.5 py-1">1080p</button>
+                <button type="button" data-val="720" class="q-pill pixel-btn bg-shore-panel text-ocean-ink font-mono text-[11px] px-2.5 py-1">720p</button>
+                <button type="button" data-val="480" class="q-pill pixel-btn bg-shore-panel text-ocean-ink font-mono text-[11px] px-2.5 py-1">480p</button>
+                <button type="button" data-val="360" class="q-pill pixel-btn bg-shore-panel text-ocean-ink font-mono text-[11px] px-2.5 py-1">360p</button>
+              </div>
+            </div>
+
+            <label id="singleThumbWrap" class="inline-flex items-center gap-2 text-[12px] text-ocean-muted cursor-pointer select-none">
+              <input id="singleThumbCheckbox" type="checkbox" class="bg-shore-deep border-2 border-[#0e7490] text-ocean-teal focus:ring-0" />
+              <span>Embed cover art into MP3</span>
+            </label>
+          </div>
+
+          <!-- Clip Trimmer & Save Folder -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5 pixel-inset bg-shore-deep/95 p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-silk text-[11px] text-ocean-teal">CLIP TRIMMER</span>
+                <span class="font-mono text-[10px] text-ocean-muted">MM:SS</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="singleStartInput" type="text" placeholder="Start 0:15" class="pixel-inset bg-shore-navy text-ocean-ink font-mono text-[12px] px-2.5 py-1.5 placeholder:text-[#4b7c8a]" />
+                <input id="singleEndInput" type="text" placeholder="End 0:45" class="pixel-inset bg-shore-navy text-ocean-ink font-mono text-[12px] px-2.5 py-1.5 placeholder:text-[#4b7c8a]" />
+              </div>
+            </div>
+
+            <div id="singleFolderBox" class="md:col-span-7 pixel-inset bg-shore-deep/95 p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-silk text-[11px] text-ocean-teal">SAVE FOLDER</span>
+                <button id="singleOpenFolderBtn" type="button" class="font-silk text-[10px] text-[#0369a1] hover:underline">Open Folder</button>
+              </div>
+              <input id="singleOutputDir" type="text" placeholder="Default downloads folder" class="w-full pixel-inset bg-shore-navy text-ocean-ink font-mono text-[11.5px] px-2.5 py-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Card -->
+        <div id="singleProgressCard" class="hidden pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="singleProgressTitle" class="font-mono text-[12.5px] text-ocean-teal font-semibold truncate">Preparing...</span>
+              <span id="singleProgressStatus" class="font-silk text-[10px] px-2 py-0.5 bg-shore-deep border border-[#0e7490] text-[#0369a1]">Starting</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div id="singleReadyFiles" class="flex flex-wrap gap-2"></div>
+              <button id="singleCancelBtn" type="button" class="pixel-btn bg-coral text-ocean-ink font-silk text-[11px] font-bold px-2.5 py-1 disabled:opacity-40">Stop</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="w-full h-4 pixel-inset bg-shore-deep overflow-hidden">
+              <div id="singleProgressBar" class="h-full bg-lagoon transition-all duration-200" style="width:0%"></div>
+            </div>
+            <div class="flex justify-between font-mono text-[11px] text-ocean-muted">
+              <span>Status</span>
+              <span id="singleProgressMeta">0%</span>
+            </div>
+          </div>
+
+          <pre id="singleLogsPre" class="pixel-inset bg-shore-deep p-3 font-mono text-[11px] text-ocean-muted max-h-36 overflow-y-auto whitespace-pre-wrap break-words"></pre>
+        </div>
+      </section>
+
+      <!-- TAB 2: PLAYLIST BATCH 128K -->
+      <section id="tab-playlist" class="tab-panel hidden space-y-4">
+        <div class="pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 sm:p-5 space-y-3.5">
+          <div>
+            <h2 class="font-pixel text-[12px] text-ocean-teal">PLAYLIST TO 128K MP3</h2>
+            <p class="text-[12px] text-ocean-muted mt-1">Fast inspection + auto-resume archive for huge NCS &amp; music playlists</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="plUrlInput" type="text" placeholder="Paste YouTube playlist URL..." class="pixel-inset flex-1 bg-shore-deep text-ocean-ink font-mono text-[12.5px] px-3.5 py-2.5 placeholder:text-[#4b7c8a]" />
+            <div class="flex flex-wrap gap-2">
+              <button id="plPasteBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[11px] px-3 py-2.5">Paste</button>
+              <button id="plInspectBtn" type="button" class="pixel-btn bg-lagoon text-ocean-ink font-silk text-[11.5px] font-bold px-3.5 py-2.5">Load Playlist</button>
+              <button id="plDownloadBtn" type="button" class="pixel-btn bg-seafoam text-ocean-ink font-silk text-[11.5px] font-bold px-4 py-2.5 disabled:opacity-45">Download 128k MP3</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label for="plBitrateSelect" class="block font-silk text-[10px] text-ocean-teal mb-1">MP3 BITRATE</label>
+              <select id="plBitrateSelect" class="w-full pixel-inset bg-shore-deep text-ocean-ink font-mono text-[12px] py-2 px-3">
+                <option value="128" selected>128 kbps (Default)</option>
+                <option value="192">192 kbps</option>
+                <option value="256">256 kbps</option>
+                <option value="320">320 kbps</option>
+              </select>
+            </div>
+            <div id="plFolderWrap">
+              <label for="plOutputDirInput" class="block font-silk text-[10px] text-ocean-teal mb-1">OUTPUT FOLDER</label>
+              <input id="plOutputDirInput" type="text" class="w-full pixel-inset bg-shore-deep text-ocean-ink font-mono text-[12px] py-2 px-3" />
+            </div>
+            <div id="plOpenFolderWrap" class="flex items-end">
+              <button id="plOpenFolderBtn" type="button" class="w-full pixel-btn bg-shore-panel text-ocean-ink font-silk text-[11px] py-2 px-3">Open Playlist Folder</button>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-[12px] text-ocean-muted cursor-pointer select-none">
+            <input id="plThumbCheckbox" type="checkbox" class="bg-shore-deep border-2 border-[#0e7490] text-ocean-teal focus:ring-0" />
+            <span>Embed video thumbnail as MP3 cover art (slower on huge playlists)</span>
+          </label>
+          <div id="plErrorBanner" class="hidden p-3 bg-rose-100 border-2 border-coral text-rose-900 font-mono text-[12px]"></div>
+        </div>
+
+        <div id="plProgressCard" class="hidden pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong id="plOverallLabel" class="font-silk text-[12px] text-ocean-teal">Overall Progress</strong>
+            <div class="flex items-center gap-2">
+              <a id="plDownloadZipBtn" href="#" download="ytool-playlist.zip" class="hidden pixel-btn bg-seafoam text-ocean-ink font-silk text-[11px] font-bold px-3 py-1">Download All (.ZIP)</a>
+              <button id="plCancelBtn" type="button" class="pixel-btn bg-coral text-ocean-ink font-silk text-[11px] font-bold px-2.5 py-1">Stop</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="pixel-inset bg-shore-deep p-2.5"><div class="font-silk text-[9.5px] text-ocean-muted">PROCESSED</div><div id="plOverallStat" class="font-mono text-[15px] font-bold text-ocean-ink">0 / 0</div></div>
+            <div class="pixel-inset bg-shore-deep p-2.5"><div class="font-silk text-[9.5px] text-ocean-muted">DOWNLOADED</div><div id="plDoneStat" class="font-mono text-[15px] font-bold text-[#047857]">0</div></div>
+            <div class="pixel-inset bg-shore-deep p-2.5"><div class="font-silk text-[9.5px] text-ocean-muted">SKIPPED</div><div id="plSkipStat" class="font-mono text-[15px] font-bold text-[#b45309]">0</div></div>
+            <div class="pixel-inset bg-shore-deep p-2.5"><div class="font-silk text-[9.5px] text-ocean-muted">FAILED</div><div id="plFailStat" class="font-mono text-[15px] font-bold text-rose-700">0</div></div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono text-[11px] text-ocean-muted"><span>Batch Progress</span><span id="plOverallPct">0%</span></div>
+            <div class="w-full h-3.5 pixel-inset bg-shore-deep overflow-hidden"><div id="plOverallBar" class="h-full bg-seafoam transition-all duration-200" style="width:0%"></div></div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono text-[11px] text-ocean-muted"><strong id="plCurrentLabel" class="truncate text-ocean-ink">Waiting...</strong><span id="plCurrentMeta"></span></div>
+            <div class="w-full h-3.5 pixel-inset bg-shore-deep overflow-hidden"><div id="plCurrentBar" class="h-full bg-lagoon transition-all duration-200" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div id="plTracksCard" class="hidden pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 id="plTitle" class="font-silk text-[13px] text-ocean-teal">Playlist</h3>
+              <p id="plSubtitle" class="font-mono text-[11px] text-ocean-muted"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="plSearchInput" type="search" placeholder="Filter tracks..." class="pixel-inset bg-shore-deep text-[12px] text-ocean-ink py-1.5 px-2.5" />
+              <button id="plSelectAllBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10px] px-2.5 py-1.5">All</button>
+              <button id="plSelectNewBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10px] px-2.5 py-1.5">New Only</button>
+              <button id="plDeselectAllBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10px] px-2.5 py-1.5">Clear</button>
+            </div>
+          </div>
+          <div id="plTracksList" class="pixel-inset bg-shore-deep max-h-[400px] overflow-y-auto divide-y divide-[#a5dde4]"></div>
+        </div>
+
+        <div class="pixel-box bg-shore-navy/95 backdrop-blur-sm p-3.5">
+          <details id="plLogsDetails">
+            <summary class="cursor-pointer font-silk text-[11px] text-ocean-teal">ACTIVITY LOG</summary>
+            <pre id="plLogsPre" class="mt-2 pixel-inset bg-shore-deep p-3 font-mono text-[11px] text-ocean-muted max-h-48 overflow-y-auto whitespace-pre-wrap break-words">Ready. Paste a playlist URL above.</pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- TAB 3: MEDIA VIEWER & THUMBNAILS -->
+      <section id="tab-viewer" class="tab-panel hidden space-y-4">
+        <div class="pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="font-pixel text-[12px] text-ocean-teal">MEDIA VIEWER &amp; HD THUMBNAILS</h2>
+            <p class="text-[12px] text-ocean-muted mt-1">Inspect YouTube, Instagram &amp; TikTok stats, tags, descriptions, and grab HD cover art</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="viewerUrlInput" type="text" placeholder="Paste YouTube, Instagram, or TikTok URL..." class="pixel-inset flex-1 bg-shore-deep text-ocean-ink font-mono text-[12.5px] px-3.5 py-2.5 placeholder:text-[#4b7c8a]" />
+            <div class="flex gap-2">
+              <button id="viewerPasteBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[11px] px-3 py-2.5">Paste</button>
+              <button id="viewerInspectBtn" type="button" class="pixel-btn bg-sand-gold text-ocean-ink font-silk text-[11.5px] font-bold px-4 py-2.5">Inspect Media</button>
+            </div>
+          </div>
+          <div id="viewerErrorBanner" class="hidden p-3 bg-rose-100 border-2 border-coral text-rose-900 font-mono text-[12px]"></div>
+        </div>
+
+        <div id="viewerEmptyState" class="pixel-box bg-shore-navy/95 p-8 text-center">
+          <div class="font-pixel text-[11px] text-ocean-teal mb-2">READY TO INSPECT</div>
+          <p class="text-[12.5px] text-ocean-muted max-w-md mx-auto">Paste any video URL to view stats, available resolutions, tags, description, and download full-resolution thumbnails.</p>
+        </div>
+
+        <div id="viewerResultCard" class="hidden pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 sm:p-5 space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div id="viewerPreviewContainer" class="lg:col-span-7"></div>
+            <div class="lg:col-span-5 space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="viewerPlatformChip" class="font-silk text-[10px] px-2 py-0.5 bg-shore-deep border border-[#0e7490]"></span>
+                <span id="viewerUploader" class="text-[12px] text-ocean-muted"></span>
+              </div>
+              <h3 id="viewerTitle" class="text-[15.5px] font-semibold text-ocean-ink leading-snug"></h3>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="pixel-inset bg-shore-deep p-2.5"><div class="font-silk text-[9.5px] text-ocean-muted">VIEWS</div><div id="kpiViews" class="font-mono text-[14px] font-bold text-[#b45309]">—</div></div>
+                <div class="pixel-inset bg-shore-deep p-2.5"><div class="font-silk text-[9.5px] text-ocean-muted">LIKES</div><div id="kpiLikes" class="font-mono text-[14px] font-bold text-[#047857]">—</div></div>
+                <div class="pixel-inset bg-shore-deep p-2.5"><div class="font-silk text-[9.5px] text-ocean-muted">COMMENTS</div><div id="kpiComments" class="font-mono text-[14px] font-bold text-[#0369a1]">—</div></div>
+                <div class="pixel-inset bg-shore-deep p-2.5"><div class="font-silk text-[9.5px] text-ocean-muted">DURATION</div><div id="kpiDuration" class="font-mono text-[12px] font-bold text-ocean-ink">—</div></div>
+              </div>
+              <div id="viewerFormats" class="font-mono text-[11px] text-ocean-muted"></div>
+              <div class="flex flex-wrap gap-2">
+                <button id="viewerSendToDlBtn" type="button" class="pixel-btn bg-seafoam text-ocean-ink font-silk text-[10.5px] font-bold px-3 py-1.5">Download Media</button>
+                <button id="viewerSendToCommentsBtn" type="button" class="pixel-btn bg-lagoon text-ocean-ink font-silk text-[10.5px] font-bold px-3 py-1.5">Search Comments</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-silk text-[12px] text-ocean-teal mb-2.5">HD THUMBNAILS</h4>
+            <div id="viewerThumbGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-silk text-[12px] text-ocean-teal">TAGS</h4>
+              <button id="copyTagsBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10px] px-2.5 py-1">Copy Tags</button>
+            </div>
+            <div id="viewerTags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-silk text-[12px] text-ocean-teal">DESCRIPTION</h4>
+              <button id="copyDescBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10px] px-2.5 py-1">Copy Description</button>
+            </div>
+            <pre id="viewerDescription" class="pixel-inset bg-shore-deep p-3 font-mono text-[11.5px] text-ocean-muted max-h-52 overflow-y-auto whitespace-pre-wrap break-words"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: COMMENT SEARCH -->
+      <section id="tab-comments" class="tab-panel hidden space-y-4">
+        <div class="pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="font-pixel text-[12px] text-ocean-teal">COMMENT SEARCH</h2>
+            <p class="text-[12px] text-ocean-muted mt-1">Search YouTube &amp; TikTok comments by keyword, timestamp, or @author</p>
+          </div>
+          <div class="flex flex-col md:flex-row gap-2.5">
+            <input id="commentsUrlInput" type="text" placeholder="Paste YouTube or TikTok video URL..." class="pixel-inset flex-1 bg-shore-deep text-ocean-ink font-mono text-[12.5px] px-3.5 py-2.5 placeholder:text-[#4b7c8a]" />
+            <div class="flex flex-wrap gap-2">
+              <button id="commentsPasteBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[11px] px-3 py-2.5">Paste</button>
+              <select id="commentsLimitSelect" class="pixel-inset bg-shore-deep text-ocean-ink font-mono text-[12px] py-2 px-2.5">
+                <option value="100">100</option>
+                <option value="200" selected>200</option>
+                <option value="500">500</option>
+              </select>
+              <select id="commentsSortSelect" class="pixel-inset bg-shore-deep text-ocean-ink font-mono text-[12px] py-2 px-2.5">
+                <option value="top" selected>Top</option>
+                <option value="new">Newest</option>
+              </select>
+              <button id="commentsFetchBtn" type="button" class="pixel-btn bg-sand-gold text-ocean-ink font-silk text-[11.5px] font-bold px-4 py-2.5">Fetch</button>
+            </div>
+          </div>
+          <div id="commentsErrorBanner" class="hidden p-3 bg-rose-100 border-2 border-coral text-rose-900 font-mono text-[12px]"></div>
+        </div>
+
+        <div id="commentsEmptyState" class="pixel-box bg-shore-navy/95 p-8 text-center">
+          <div class="font-pixel text-[11px] text-ocean-teal mb-2">SEARCH COMMENT SECTIONS</div>
+          <p class="text-[12.5px] text-ocean-muted max-w-md mx-auto">Fetch up to 500 comments, filter for timestamps or keywords, copy viewer quotes, and export TXT or JSON.</p>
+        </div>
+
+        <div id="commentsResultCard" class="hidden pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[240px]">
+              <input id="commentsSearchInput" type="search" placeholder="Search keyword, timestamp, @author..." class="pixel-inset flex-1 min-w-[180px] bg-shore-deep text-[12.5px] text-ocean-ink py-1.5 px-3" />
+              <label class="inline-flex items-center gap-2 text-[12px] text-ocean-muted cursor-pointer select-none">
+                <input id="commentsTimestampOnly" type="checkbox" class="bg-shore-deep border-2 border-[#0e7490] text-ocean-teal focus:ring-0" />
+                <span>Timestamps only</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="commentsCountBadge" class="px-2.5 py-1 bg-shore-deep border border-[#0e7490] font-mono text-[11px] text-[#0369a1]">0 / 0</span>
+              <button id="exportCommentsTxtBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10px] px-2.5 py-1.5">TXT</button>
+              <button id="exportCommentsJsonBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10px] px-2.5 py-1.5">JSON</button>
+            </div>
+          </div>
+          <div id="commentsList" class="pixel-inset bg-shore-deep max-h-[430px] overflow-y-auto divide-y divide-[#a5dde4]"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: TRANSCRIPT & SRT -->
+      <section id="tab-subtitles" class="tab-panel hidden space-y-4">
+        <div class="pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 sm:p-5 space-y-3">
+          <div>
+            <h2 class="font-pixel text-[12px] text-ocean-teal">TRANSCRIPT &amp; .SRT EXTRACTOR</h2>
+            <p class="text-[12px] text-ocean-muted mt-1">Search spoken words with timestamps and download Premiere/DaVinci/CapCut .SRT files</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="subsUrlInput" type="text" placeholder="Paste YouTube video URL..." class="pixel-inset flex-1 bg-shore-deep text-ocean-ink font-mono text-[12.5px] px-3.5 py-2.5 placeholder:text-[#4b7c8a]" />
+            <div class="flex gap-2">
+              <button id="subsPasteBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[11px] px-3 py-2.5">Paste</button>
+              <input id="subsLangInput" type="text" value="en" title="Language code" class="pixel-inset w-16 text-center bg-shore-deep text-ocean-ink font-mono text-[12px] py-2" />
+              <button id="subsFetchBtn" type="button" class="pixel-btn bg-sand-gold text-ocean-ink font-silk text-[11.5px] font-bold px-4 py-2.5">Extract</button>
+            </div>
+          </div>
+          <div id="subsErrorBanner" class="hidden p-3 bg-rose-100 border-2 border-coral text-rose-900 font-mono text-[12px]"></div>
+        </div>
+
+        <div id="subsEmptyState" class="pixel-box bg-shore-navy/95 p-8 text-center">
+          <div class="font-pixel text-[11px] text-ocean-teal mb-2">EXTRACT SUBTITLES</div>
+          <p class="text-[12.5px] text-ocean-muted max-w-md mx-auto">Load manual or auto-generated captions, search spoken lines, and export timeline-ready .SRT or .TXT files.</p>
+        </div>
+
+        <div id="subsResultCard" class="hidden pixel-box bg-shore-navy/95 backdrop-blur-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[240px]">
+              <input id="subsSearchInput" type="search" placeholder="Search spoken words..." class="pixel-inset flex-1 min-w-[180px] bg-shore-deep text-[12.5px] text-ocean-ink py-1.5 px-3" />
+              <span id="subsMetaBadge" class="px-2.5 py-1 bg-shore-deep border border-[#0e7490] font-mono text-[11px] text-[#0369a1]"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="copyTranscriptBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10px] px-2.5 py-1.5">Copy</button>
+              <button id="downloadSrtBtn" type="button" class="pixel-btn bg-seafoam text-ocean-ink font-silk text-[10px] font-bold px-3 py-1.5">Download .SRT</button>
+              <button id="downloadTxtBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10px] px-2.5 py-1.5">.TXT</button>
+            </div>
+          </div>
+          <div id="subsCuesList" class="pixel-inset bg-shore-deep max-h-[430px] overflow-y-auto divide-y divide-[#a5dde4]"></div>
+        </div>
+      </section>
+
+      <!-- Footer & SEO FAQ -->
+      <footer class="pixel-box bg-shore-panel/95 backdrop-blur-sm p-4 text-[12px] text-ocean-ink leading-relaxed space-y-3">
+        <div>
+          <strong class="font-silk text-ocean-teal block mb-1">ytool Pro • Ad-Free Creator &amp; Video Editor Beach Toolkit</strong>
+          Download YouTube, Instagram Reels, and TikTok audio (128k–320k MP3 / WAV), MP4 &amp; muted B-Roll clips with custom start/end trimming, batch download NCS playlists as 128k MP3 or ZIP, inspect HD thumbnails &amp; tags, search comments, and export <code class="font-mono font-bold text-[#047857]">.SRT</code> subtitles.
+        </div>
+        <details class="pixel-inset bg-shore-deep/90 p-3">
+          <summary class="cursor-pointer font-silk text-[11px] text-ocean-teal font-bold">FAQ — How ytool Pro Works</summary>
+          <div class="mt-2.5 space-y-2 text-[11.5px] text-ocean-muted">
+            <p><strong class="text-ocean-ink">How do I download a full YouTube playlist as 128 kbps MP3?</strong> Open the Playlist 128k tab, paste your playlist URL, click Download 128k MP3, and grab individual tracks or click Download All (.ZIP).</p>
+            <p><strong class="text-ocean-ink">Which platforms are supported?</strong> YouTube, Instagram Reels/Posts, and TikTok for MP3/WAV audio, MP4 video, muted B-Roll clips, and HD thumbnails.</p>
+            <p><strong class="text-ocean-ink">Can I trim a short clip or download silent B-Roll?</strong> Yes—pick Muted B-Roll or Video MP4 in the Downloader tab and set Start/End timestamps (e.g. 0:15 to 0:45).</p>
+            <p><strong class="text-ocean-ink">How do I export subtitles or search comments?</strong> Use Comments to search up to 500 comments by keyword or timestamp, or Transcript &amp; SRT to export timeline-ready .SRT captions.</p>
+          </div>
+        </details>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Minimal Finger-in-Sand Bar (shown in Beach View) -->
+  <div id="beachDrawBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 pixel-box-gold bg-shore-navy/95 backdrop-blur-sm px-3.5 py-2 flex flex-wrap items-center justify-center gap-2.5">
+    <span class="font-silk text-[11px] text-ocean-ink font-bold">Draw with your finger in the sand</span>
+    <button id="clearSandBtn" type="button" class="pixel-btn bg-sand-gold text-ocean-ink font-silk text-[10.5px] font-bold px-2.5 py-1">Clear</button>
+    <button id="exitBeachBtn" type="button" class="pixel-btn bg-lagoon text-ocean-ink font-silk text-[10.5px] font-bold px-3 py-1">Back to Tools</button>
+  </div>
+
+  <div id="donateModal" class="hidden fixed inset-0 z-50 bg-[#083344]/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="pixel-box-gold bg-shore-navy max-w-md w-full p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-pixel text-[12px] text-[#9a3412]">LAPTOP FUND</span>
+        <button id="closeDonateModalBtn" type="button" class="pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10.5px] font-bold px-2.5 py-1">Close</button>
+      </div>
+      <p id="donateModalText" class="text-[13px] text-ocean-ink font-semibold leading-relaxed">
+        donate 1 doller for me to buy a good laptop in this godforsaken economy😢
+      </p>
+      <p class="text-[12px] text-ocean-muted leading-relaxed">
+        Enjoying the free public version? Grab the <strong class="text-[#b45309]">Pro Edition ($2)</strong> for a clean, banner-free desktop build—or drop $1 to support future updates.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <a id="donateModalLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden pixel-btn bg-sand-gold text-ocean-ink font-silk text-[11px] font-bold px-3 py-1.5">Donate $1</a>
+        <a id="proModalLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden pixel-btn bg-lagoon text-ocean-ink font-silk text-[11px] font-bold px-3 py-1.5">Get Pro ($2)</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="fixed right-5 bottom-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ANIMATED PIXEL-ART BEACH / SHORE CANVAS + INTERACTIVE SAND DRAWING
+    // =========================================================================
+    (function initPixelBeach() {
+      const canvas = document.getElementById("beachCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const LOGICAL_H = 112;
+      let logicalW = 200;
+
+      // Persistent user finger-in-the-sand grooves: Set of "x,y"
+      const sandDrawings = new Set();
+      let isDrawing = false;
+      let lastDrawPt = null;
+
+      // 5x7 Pixel Bitmap Font for "YTOOL" carved in the peach sand
+      const LETTERS = {
+        Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+        T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+        O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+        L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"]
+      };
+
+      const crabs = [
+        { x: 34, y: 60, dir: 1, speed: 0.16, minX: 12, maxX: 68, pause: 0, frame: 0 },
+        { x: 132, y: 65, dir: -1, speed: 0.14, minX: 108, maxX: 162, pause: 18, frame: 1 },
+        { x: 90, y: 88, dir: 1, speed: 0.15, minX: 16, maxX: 180, pause: 8, frame: 0 }
+      ];
+
+      let tick = 0;
+
+      function resizeCanvas() {
+        const aspect = Math.max(0.6, window.innerWidth / Math.max(1, window.innerHeight));
+        logicalW = Math.max(160, Math.round(LOGICAL_H * aspect));
+        canvas.width = logicalW;
+        canvas.height = LOGICAL_H;
+        ctx.imageSmoothingEnabled = false;
+      }
+
+      function px(x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), w, h);
+      }
+
+      function drawDitherBand(yStart, height, colorA, colorB, stepX = 1) {
+        for (let y = yStart; y < yStart + height; y++) {
+          for (let x = 0; x < logicalW; x += stepX) {
+            if ((x + y) % 2 === 0) {
+              px(x, y, 1, 1, colorA);
+            } else if (colorB) {
+              px(x, y, 1, 1, colorB);
+            }
+          }
+        }
+      }
+
+      function drawCumulusClouds(drift) {
+        const baseX = Math.round(logicalW * 0.10 + drift);
+        const puffs = [
+          [baseX + 18, 12, 12],
+          [baseX + 28, 15, 14],
+          [baseX + 8, 18, 13],
+          [baseX + 38, 19, 13],
+          [baseX - 4, 24, 12],
+          [baseX + 22, 23, 16],
+          [baseX + 46, 25, 12],
+          [baseX + 64, 27, 9],
+          [baseX + 82, 20, 11],
+          [baseX + 94, 23, 10],
+          [baseX + 114, 26, 11],
+          [baseX + 132, 28, 9]
+        ];
+
+        // Cool cyan-aqua undersides
+        for (const [cx, cy, r] of puffs) {
+          const x0 = ((cx % (logicalW + 60)) + (logicalW + 60)) % (logicalW + 60) - 30;
+          px(x0 - r, cy - r + 4, r * 2, r * 1.4, "#80deea");
+          px(x0 - r + 2, cy - r + 2, r * 2 - 4, r * 1.4, "#c8f7fc");
+        }
+        // Bright white tops
+        for (const [cx, cy, r] of puffs) {
+          const x0 = ((cx % (logicalW + 60)) + (logicalW + 60)) % (logicalW + 60) - 30;
+          px(x0 - r + 2, cy - r, r * 2 - 4, r * 1.1, "#e8fcff");
+          px(x0 - r + 4, cy - r - 1, Math.max(4, r * 2 - 8), Math.max(4, r - 1), "#ffffff");
+        }
+        // Checkerboard dithered wispy cloud trails on right
+        const trailX = Math.round(logicalW * 0.56 + drift * 0.7);
+        for (let y = 21; y < 34; y++) {
+          for (let x = trailX; x < logicalW; x++) {
+            const wave = Math.sin(x * 0.14) * 3 + Math.cos(y * 0.7) * 2;
+            if (wave > 0.6 && (x + y) % 2 === 0) {
+              px(x, y, 1, 1, y < 26 ? "#e0f7fa" : "#80deea");
+            }
+          }
+        }
+      }
+
+      function drawIsland() {
+        const islandW = Math.round(logicalW * 0.42);
+        const baseY = 34;
+        for (let x = 0; x < islandW; x++) {
+          const t = x / islandW;
+          const hillH = Math.max(1, Math.round((1 - t) * (1 - t * 0.3) * 14 + Math.sin(x * 0.35) * 1.3));
+          for (let y = baseY - hillH; y < baseY - 1; y++) {
+            const n = (x * 7 + y * 13) % 11;
+            let col = "#558b2f";
+            if (y < baseY - hillH + 2 || n < 3) col = "#8bc34a";
+            if (n === 0 && y < baseY - 4) col = "#c5e86c";
+            if (n > 8 && y > baseY - hillH + 2) col = "#3b6e22";
+            px(x, y, 1, 1, col);
+          }
+          // Pink & peach rocky shoreline under the foliage
+          px(x, baseY - 1, 1, 1, x % 5 < 2 ? "#f48fb1" : "#ffab91");
+          if (x % 7 === 0) px(x, baseY - 2, 2, 1, "#f48fb1");
+        }
+      }
+
+      function drawBeachBall(x, y) {
+        const bx = Math.round(x);
+        const by = Math.round(y);
+        // Water shadow beneath ball
+        px(bx + 1, by + 6, 5, 1, "#0f8291");
+        // Green & white striped 7x6 pixel beach ball
+        px(bx + 1, by, 5, 6, "#2ecc71");
+        px(bx, by + 1, 7, 4, "#27ae60");
+        px(bx + 1, by + 1, 5, 2, "#58d68d");
+        // White diagonal stripes / cross
+        px(bx + 2, by + 1, 1, 1, "#ffffff");
+        px(bx + 4, by + 1, 1, 1, "#ffffff");
+        px(bx + 3, by + 2, 1, 2, "#e8f8f5");
+        px(bx + 2, by + 4, 1, 1, "#ffffff");
+        px(bx + 4, by + 4, 1, 1, "#ffffff");
+      }
+
+      function drawSandWord(word, startX, startY) {
+        let cursorX = Math.round(startX);
+        const sy = Math.round(startY);
+        for (const ch of word) {
+          const grid = LETTERS[ch];
+          if (!grid) continue;
+          for (let r = 0; r < grid.length; r++) {
+            for (let c = 0; c < grid[r].length; c++) {
+              if (grid[r][c] === "1") {
+                px(cursorX + c, sy + r, 1, 1, "#cf864f");
+                if (r + 1 >= grid.length || grid[r + 1][c] === "0") {
+                  px(cursorX + c, sy + r + 1, 1, 1, "#fff5d6");
+                }
+              }
+            }
+          }
+          cursorX += 7;
+        }
+      }
+
+      function drawCrab(c) {
+        const x = Math.round(c.x);
+        const y = Math.round(c.y);
+        px(x + 1, y + 4, 5, 1, "#e59a62");
+        px(x + 1, y + 1, 5, 2, "#f43f5e");
+        px(x + 2, y + 1, 3, 1, "#fb7185");
+        // Eyes
+        px(x + 2, y, 1, 1, "#1e293b");
+        px(x + 4, y, 1, 1, "#1e293b");
+        // Claws
+        const lift = c.frame === 0 ? 0 : -1;
+        px(x, y + 1 + lift, 1, 1, "#fb7185");
+        px(x + 6, y + 1 + lift, 1, 1, "#fb7185");
+        // Legs
+        if (c.frame === 0) {
+          px(x, y + 3, 1, 1, "#be123c");
+          px(x + 2, y + 3, 1, 1, "#be123c");
+          px(x + 4, y + 3, 1, 1, "#be123c");
+          px(x + 6, y + 3, 1, 1, "#be123c");
+        } else {
+          px(x + 1, y + 3, 1, 1, "#be123c");
+          px(x + 3, y + 3, 1, 1, "#be123c");
+          px(x + 5, y + 3, 1, 1, "#be123c");
+        }
+      }
+
+      function drawSeashell(x, y, kind) {
+        const sx = Math.round(x);
+        const sy = Math.round(y);
+        if (kind === "fan") {
+          px(sx + 1, sy, 3, 1, "#fce7f3");
+          px(sx, sy + 1, 5, 1, "#f9a8d4");
+          px(sx + 1, sy + 2, 3, 1, "#f472b6");
+        } else if (kind === "spiral") {
+          px(sx + 1, sy, 2, 1, "#fffbeb");
+          px(sx, sy + 1, 4, 2, "#fde68a");
+          px(sx + 1, sy + 1, 1, 1, "#d97706");
+        } else {
+          px(sx + 1, sy, 1, 3, "#fb7185");
+          px(sx, sy + 1, 3, 1, "#fb7185");
+          px(sx + 1, sy + 1, 1, 1, "#ffe4e6");
+        }
+      }
+
+      function drawPlayBucket(x, y) {
+        const bx = Math.round(x);
+        const by = Math.round(y);
+        // Shadow
+        px(bx, by + 7, 9, 1, "#e59a62");
+        // Little sand mound + shovel
+        px(bx + 8, by + 5, 5, 2, "#f5aa71");
+        px(bx + 9, by + 4, 3, 1, "#ffe0a3");
+        px(bx + 11, by, 1, 5, "#38bdf8");
+        px(bx + 10, by + 5, 3, 1, "#facc15");
+        // Handle
+        px(bx + 1, by - 2, 5, 1, "#f8fafc");
+        px(bx + 1, by - 1, 1, 1, "#e2e8f0");
+        px(bx + 5, by - 1, 1, 1, "#e2e8f0");
+        // Bucket rim & body
+        px(bx, by, 7, 1, "#fde047");
+        px(bx + 1, by + 1, 5, 5, "#ef4444");
+        px(bx + 1, by + 1, 1, 4, "#fca5a5");
+        px(bx + 1, by + 3, 5, 1, "#fde047");
+      }
+
+      function paintBrushAt(lx, ly) {
+        if (ly < 56) return;
+        for (let dy = 0; dy < 2; dy++) {
+          for (let dx = 0; dx < 2; dx++) {
+            const pxX = lx + dx;
+            const pxY = ly + dy;
+            if (pxX < 0 || pxX >= logicalW || pxY < 56 || pxY >= LOGICAL_H) continue;
+            sandDrawings.add(`${pxX},${pxY}`);
+          }
+        }
+      }
+
+      function drawLine(x0, y0, x1, y1) {
+        let dx = Math.abs(x1 - x0);
+        let dy = Math.abs(y1 - y0);
+        let sx = x0 < x1 ? 1 : -1;
+        let sy = y0 < y1 ? 1 : -1;
+        let err = dx - dy;
+        while (true) {
+          paintBrushAt(x0, y0);
+          if (x0 === x1 && y0 === y1) break;
+          const e2 = 2 * err;
+          if (e2 > -dy) { err -= dy; x0 += sx; }
+          if (e2 < dx) { err += dx; y0 += sy; }
+        }
+      }
+
+      function toLogicalCoords(ev) {
+        const rect = canvas.getBoundingClientRect();
+        const lx = Math.floor(((ev.clientX - rect.left) / Math.max(1, rect.width)) * logicalW);
+        const ly = Math.floor(((ev.clientY - rect.top) / Math.max(1, rect.height)) * LOGICAL_H);
+        return { x: lx, y: ly };
+      }
+
+      canvas.addEventListener("pointerdown", (ev) => {
+        if (!beachViewOnly) return;
+        isDrawing = true;
+        canvas.setPointerCapture(ev.pointerId);
+        const pt = toLogicalCoords(ev);
+        paintBrushAt(pt.x, pt.y);
+        lastDrawPt = pt;
+        render();
+      });
+
+      canvas.addEventListener("pointermove", (ev) => {
+        if (!isDrawing || !beachViewOnly) return;
+        const pt = toLogicalCoords(ev);
+        if (lastDrawPt) drawLine(lastDrawPt.x, lastDrawPt.y, pt.x, pt.y);
+        else paintBrushAt(pt.x, pt.y);
+        lastDrawPt = pt;
+        render();
+      });
+
+      function stopDrawing() {
+        isDrawing = false;
+        lastDrawPt = null;
+      }
+      canvas.addEventListener("pointerup", stopDrawing);
+      canvas.addEventListener("pointercancel", stopDrawing);
+
+      document.getElementById("clearSandBtn").addEventListener("click", () => {
+        sandDrawings.clear();
+        render();
+        showToast("Smoothed sand");
+      });
+
+      function render() {
+        tick++;
+
+        // 1. Bright Tropical Azure Sky (y: 0..34)
+        px(0, 0, logicalW, 34, "#29b6f6");
+
+        // Sunlit mint-turquoise curved glow in top-right corner
+        for (let y = 0; y < 18; y++) {
+          for (let x = Math.max(0, logicalW - 36); x < logicalW; x++) {
+            const dx = logicalW - x;
+            const dy = y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 14) px(x, y, 1, 1, "#67e8f9");
+            else if (dist < 26) px(x, y, 1, 1, "#2dd4bf");
+          }
+        }
+
+        // 2. Fluffy Cumulus Clouds with Checkerboard Dithering
+        drawCumulusClouds(tick * 0.04);
+
+        // 3. Lush Green Coastal Headland / Island on the Left
+        drawIsland();
+
+        // 4. Layered Dithered Turquoise Ocean (y: 34..56)
+        px(0, 34, logicalW, 6, "#118299");
+        drawDitherBand(38, 4, "#179fb0", "#118299");
+        px(0, 42, logicalW, 4, "#179fb0");
+        drawDitherBand(45, 4, "#21c9bc", "#179fb0");
+        px(0, 49, logicalW, 7, "#21c9bc");
+
+        // Bright turquoise shallow surf patches
+        for (let x = 0; x < logicalW; x += 6) {
+          const waveShift = Math.round(Math.sin(x * 0.2 + tick * 0.14) * 1.5);
+          px(x, 51 + waveShift, 5, 1, "#4cf0cf");
+          if ((x + tick) % 12 < 5) px(x + 2, 53, 4, 1, "#8ffae7");
+        }
+
+        // Bobbing green-and-white pixel beach ball
+        const ballY = 42 + Math.round(Math.sin(tick * 0.1) * 0.8);
+        drawBeachBall(logicalW * 0.84, ballY);
+
+        // Animated white seafoam shoreline waves
+        const foamY = 54 + Math.round(Math.sin(tick * 0.09) * 1);
+        for (let x = 0; x < logicalW; x += 2) {
+          const fy = foamY + Math.round(Math.sin(x * 0.12 + tick * 0.15) * 0.8);
+          px(x, fy, 2, 1, "#ffffff");
+          if (x % 6 === 0) px(x, fy - 1, 2, 1, "#d8ffff");
+        }
+
+        // 5. Pastel Peach-Cream Beach Sand (y: 56..112)
+        px(0, 56, logicalW, 2, "#f7b277");
+        px(0, 58, logicalW, 14, "#ffd9a0");
+        px(0, 72, logicalW, 18, "#f9c48d");
+        px(0, 90, logicalW, 22, "#ffdfb0");
+
+        // Just a few calm, subtle sand ripples matching the reference
+        px(Math.round(logicalW * 0.36), 66, 6, 1, "#f4ad75");
+        px(Math.round(logicalW * 0.22), 82, 8, 1, "#f2a46b");
+        px(Math.round(logicalW * 0.68), 98, 7, 1, "#f4ad75");
+
+        // 6. "YTOOL" Carved Into the Sand (centered in the open showcase!)
+        const wordX = Math.round(logicalW * 0.5 - 17);
+        drawSandWord("YTOOL", wordX, 59);
+
+        // 7. User Finger-in-the-Sand Drawings
+        sandDrawings.forEach((key) => {
+          const comma = key.indexOf(",");
+          const sx = Number(key.slice(0, comma));
+          const sy = Number(key.slice(comma + 1));
+          if (!sandDrawings.has(`${sx},${sy + 1}`)) {
+            px(sx, sy + 1, 1, 1, "#fff5d6");
+          }
+          px(sx, sy, 1, 1, "#cf864f");
+        });
+
+        // 8. Seashells, Starfish & Play Bucket along the shore
+        drawSeashell(logicalW * 0.12, 62, "fan");
+        drawSeashell(logicalW * 0.25, 59, "spiral");
+        drawSeashell(logicalW * 0.67, 63, "star");
+        drawSeashell(logicalW * 0.92, 61, "spiral");
+        drawSeashell(logicalW * 0.07, 94, "fan");
+        drawSeashell(logicalW * 0.90, 98, "star");
+
+        drawPlayBucket(Math.round(logicalW * 0.77), 59);
+
+        // 9. Walking Pixel Crabs
+        for (const c of crabs) {
+          if (c.pause > 0) {
+            c.pause--;
+          } else {
+            c.x += c.dir * c.speed;
+            if (tick % 4 === 0) c.frame = c.frame === 0 ? 1 : 0;
+            const boundMax = Math.min(logicalW - 10, c.maxX);
+            if (c.x >= boundMax) { c.dir = -1; c.pause = 18; }
+            else if (c.x <= c.minX) { c.dir = 1; c.pause = 18; }
+            else if (Math.random() < 0.008) { c.pause = 16; }
+          }
+          drawCrab(c);
+        }
+      }
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      let lastFrame = 0;
+      function loop(ts) {
+        if (ts - lastFrame >= 85) {
+          lastFrame = ts;
+          render();
+        }
+        requestAnimationFrame(loop);
+      }
+      render();
+      requestAnimationFrame(loop);
+    })();
+
+    // =========================================================================
+    // 2. YTOOL APPLICATION LOGIC (ALL 5 EDITOR TOOLS + BEACH VIEW & DRAW TOGGLE)
+    // =========================================================================
+    const beachToggleBtn = document.getElementById("beachToggleBtn");
+    const exitBeachBtn = document.getElementById("exitBeachBtn");
+    const beachDrawBar = document.getElementById("beachDrawBar");
+    const beachCanvasEl = document.getElementById("beachCanvas");
+    const workspaceShell = document.getElementById("workspaceShell");
+    let beachViewOnly = false;
+
+    function setBeachView(enabled) {
+      beachViewOnly = Boolean(enabled);
+      workspaceShell.classList.toggle("opacity-0", beachViewOnly);
+      workspaceShell.classList.toggle("pointer-events-none", beachViewOnly);
+      beachDrawBar.classList.toggle("hidden", !beachViewOnly);
+      beachCanvasEl.classList.toggle("z-0", !beachViewOnly);
+      beachCanvasEl.classList.toggle("z-20", beachViewOnly);
+      beachCanvasEl.classList.toggle("pointer-events-none", !beachViewOnly);
+      beachCanvasEl.classList.toggle("pointer-events-auto", beachViewOnly);
+      beachCanvasEl.classList.toggle("cursor-crosshair", beachViewOnly);
+      beachCanvasEl.classList.toggle("touch-none", beachViewOnly);
+      beachToggleBtn.textContent = beachViewOnly ? "Show Tools" : "Beach View";
+    }
+
+    beachToggleBtn.addEventListener("click", () => setBeachView(!beachViewOnly));
+    exitBeachBtn.addEventListener("click", () => setBeachView(false));
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && beachViewOnly) setBeachView(false);
+    });
+
+    const navBtns = document.querySelectorAll(".nav-item[data-tab]");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    const NAV_ON = ["bg-sand-gold", "text-ocean-ink"];
+    const NAV_OFF = ["bg-shore-panel", "text-ocean-ink", "hover:bg-[#b5e8ef]"];
+
+    function switchTab(tabKey) {
+      navBtns.forEach((b) => {
+        const active = b.dataset.tab === tabKey;
+        b.classList.remove(...(active ? NAV_OFF : NAV_ON));
+        b.classList.add(...(active ? NAV_ON : NAV_OFF));
+      });
+      tabPanels.forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${tabKey}`));
+    }
+    navBtns.forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+
+    function showToast(message) {
+      const stack = document.getElementById("toastStack");
+      const el = document.createElement("div");
+      el.className = "animate-toast pixel-box-gold bg-shore-navy text-ocean-ink font-silk text-[11px] font-bold px-3.5 py-2";
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    async function pasteInto(inputEl, onDone) {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          inputEl.value = text.trim();
+          if (onDone) onDone();
+          showToast("Pasted URL");
+        }
+      } catch (e) {
+        inputEl.focus();
+        showToast("Press Ctrl+V to paste");
+      }
+    }
+
+    function detectPlatformClient(url) {
+      const u = (url || "").toLowerCase();
+      if (u.includes("youtube.com") || u.includes("youtu.be")) return "youtube";
+      if (u.includes("instagram.com") || u.includes("instagr.am")) return "instagram";
+      if (u.includes("tiktok.com")) return "tiktok";
+      return "other";
+    }
+
+    function applyPlatformChip(el, platform) {
+      el.className = "font-silk text-[10.5px] px-2.5 py-1 border-2";
+      if (platform === "youtube") {
+        el.classList.add("bg-rose-100", "border-coral", "text-rose-800");
+        el.textContent = "YOUTUBE";
+      } else if (platform === "instagram") {
+        el.classList.add("bg-amber-100", "border-[#d97706]", "text-[#9a3412]");
+        el.textContent = "INSTAGRAM";
+      } else if (platform === "tiktok") {
+        el.classList.add("bg-teal-100", "border-[#0d9488]", "text-[#0f766e]");
+        el.textContent = "TIKTOK";
+      } else {
+        el.classList.add("bg-shore-deep", "border-[#0e7490]", "text-ocean-muted");
+        el.textContent = "AUTO DETECT";
+      }
+    }
+
+    function showBanner(el, msg) { el.textContent = msg; el.classList.remove("hidden"); }
+    function clearBanner(el) { el.textContent = ""; el.classList.add("hidden"); }
+    function formatNum(v) { return typeof v === "number" ? v.toLocaleString() : "—"; }
+
+    function triggerTextDownload(filename, content) {
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Saved ${filename}`);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function highlightMatch(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(`(${escapedQ})`, "gi"), '<mark class="hl">$1</mark>');
+    }
+
+    let defaultOutDir = "";
+    let editionConfig = {};
+    async function loadConfig() {
+      try {
+        const res = await fetch("/api/config");
+        const data = await res.json();
+        editionConfig = data;
+        defaultOutDir = data.default_output_dir || "";
+        document.getElementById("plOutputDirInput").value = defaultOutDir;
+        document.getElementById("singleOutputDir").value = defaultOutDir;
+
+        const badge = document.getElementById("editionBadge");
+        const banner = document.getElementById("donateBanner");
+        const msgEl = document.getElementById("donateMessageText");
+        const modalMsgEl = document.getElementById("donateModalText");
+
+        if (data.public_mode) {
+          document.getElementById("topOpenFolderBtn")?.classList.add("hidden");
+          document.getElementById("singleFolderBox")?.classList.add("hidden");
+          document.getElementById("plFolderWrap")?.classList.add("hidden");
+          document.getElementById("plOpenFolderWrap")?.classList.add("hidden");
+        }
+
+        if (data.edition === "pro" || data.public_mode) {
+          if (badge) {
+            badge.textContent = "PRO • AD-FREE";
+            badge.className = "font-silk text-[10px] px-1.5 py-0.5 bg-sand-gold text-ocean-ink border border-[#050a14] font-bold";
+          }
+          if (banner) banner.classList.add("hidden");
+        } else {
+          if (badge) badge.textContent = "FREE EDITION";
+          if (banner && data.show_donate_banner) {
+            if (data.donate_message && msgEl) msgEl.textContent = data.donate_message;
+            if (data.donate_message && modalMsgEl) modalMsgEl.textContent = data.donate_message;
+            banner.classList.remove("hidden");
+          }
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    const donateModal = document.getElementById("donateModal");
+    document.getElementById("donateActionBtn")?.addEventListener("click", () => {
+      const donateUrl = (editionConfig.donate_url || "").trim();
+      const proUrl = (editionConfig.pro_url || "").trim();
+      const dLink = document.getElementById("donateModalLink");
+      const pLink = document.getElementById("proModalLink");
+      if (donateUrl && !proUrl) {
+        window.open(donateUrl, "_blank", "noopener,noreferrer");
+        return;
+      }
+      if (dLink) {
+        dLink.href = donateUrl || "#";
+        dLink.classList.toggle("hidden", !donateUrl);
+      }
+      if (pLink) {
+        pLink.href = proUrl || "#";
+        pLink.classList.toggle("hidden", !proUrl);
+      }
+      donateModal?.classList.remove("hidden");
+    });
+    document.getElementById("closeDonateModalBtn")?.addEventListener("click", () => {
+      donateModal?.classList.add("hidden");
+    });
+    donateModal?.addEventListener("click", (e) => {
+      if (e.target === donateModal) donateModal.classList.add("hidden");
+    });
+
+    document.getElementById("topOpenFolderBtn").addEventListener("click", async () => {
+      await fetch("/api/open-folder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: document.getElementById("singleOutputDir").value.trim() || defaultOutDir }),
+      });
+      showToast("Opened folder");
+    });
+
+    // ---------- TAB 1: MEDIA DOWNLOADER ----------
+    const singleUrlInput = document.getElementById("singleUrlInput");
+    const singlePlatformChip = document.getElementById("singlePlatformChip");
+    const singleDownloadBtn = document.getElementById("singleDownloadBtn");
+    const singleStartInput = document.getElementById("singleStartInput");
+    const singleEndInput = document.getElementById("singleEndInput");
+    const singleOutputDir = document.getElementById("singleOutputDir");
+    const singleOpenFolderBtn = document.getElementById("singleOpenFolderBtn");
+    const singleThumbWrap = document.getElementById("singleThumbWrap");
+    const singleThumbCheckbox = document.getElementById("singleThumbCheckbox");
+    const singleErrorBanner = document.getElementById("singleErrorBanner");
+    const singleProgressCard = document.getElementById("singleProgressCard");
+    const singleProgressTitle = document.getElementById("singleProgressTitle");
+    const singleProgressStatus = document.getElementById("singleProgressStatus");
+    const singleProgressMeta = document.getElementById("singleProgressMeta");
+    const singleProgressBar = document.getElementById("singleProgressBar");
+    const singleReadyFiles = document.getElementById("singleReadyFiles");
+    const singleLogsPre = document.getElementById("singleLogsPre");
+    const singleCancelBtn = document.getElementById("singleCancelBtn");
+    const singleBitrateField = document.getElementById("singleBitrateField");
+    const singleQualityField = document.getElementById("singleQualityField");
+
+    let selectedMode = "audio";
+    let selectedAudioFormat = "mp3";
+    let selectedBitrate = "128";
+    let selectedVideoQuality = "1080";
+    let singleJobId = null;
+    let singleES = null;
+
+    document.getElementById("singlePasteBtn").addEventListener("click", () => {
+      pasteInto(singleUrlInput, () => applyPlatformChip(singlePlatformChip, detectPlatformClient(singleUrlInput.value)));
+    });
+    singleUrlInput.addEventListener("input", () => {
+      applyPlatformChip(singlePlatformChip, detectPlatformClient(singleUrlInput.value));
+    });
+
+    const MODE_ON = ["pixel-box-gold", "bg-[#fde68a]"];
+    const MODE_OFF = ["pixel-box", "bg-shore-panel/95", "hover:bg-[#b5e8ef]"];
+
+    document.querySelectorAll("#modeCardGroup .mode-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#modeCardGroup .mode-card").forEach((c) => {
+          c.classList.remove(...MODE_ON);
+          c.classList.add(...MODE_OFF);
+          c.querySelector(".mode-check").classList.add("hidden");
+          c.querySelector("span").classList.remove("text-[#9a3412]");
+          c.querySelector("span").classList.add("text-ocean-ink");
+        });
+        card.classList.remove(...MODE_OFF);
+        card.classList.add(...MODE_ON);
+        card.querySelector(".mode-check").classList.remove("hidden");
+        card.querySelector("span").classList.remove("text-ocean-ink");
+        card.querySelector("span").classList.add("text-[#9a3412]");
+
+        selectedMode = card.dataset.mode;
+        selectedAudioFormat = card.dataset.afmt || "mp3";
+        const isAudio = selectedMode === "audio";
+        singleBitrateField.classList.toggle("hidden", !(isAudio && selectedAudioFormat === "mp3"));
+        singleBitrateField.classList.toggle("flex", isAudio && selectedAudioFormat === "mp3");
+        singleThumbWrap.classList.toggle("invisible", !(isAudio && selectedAudioFormat === "mp3"));
+        singleQualityField.classList.toggle("hidden", isAudio);
+        singleQualityField.classList.toggle("flex", !isAudio);
+      });
+    });
+
+    const PILL_ON = ["bg-lagoon", "text-ocean-ink", "font-bold"];
+    const PILL_OFF = ["bg-shore-panel", "text-ocean-ink"];
+
+    document.querySelectorAll("#bitratePills .q-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#bitratePills .q-pill").forEach((p) => { p.classList.remove(...PILL_ON); p.classList.add(...PILL_OFF); });
+        pill.classList.remove(...PILL_OFF); pill.classList.add(...PILL_ON);
+        selectedBitrate = pill.dataset.val;
+      });
+    });
+
+    document.querySelectorAll("#qualityPills .q-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#qualityPills .q-pill").forEach((p) => { p.classList.remove(...PILL_ON); p.classList.add(...PILL_OFF); });
+        pill.classList.remove(...PILL_OFF); pill.classList.add(...PILL_ON);
+        selectedVideoQuality = pill.dataset.val;
+      });
+    });
+
+    function applySingleSnapshot(snap) {
+      singleProgressCard.classList.remove("hidden");
+      singleProgressTitle.textContent = snap.playlist_title || snap.url;
+      if (snap.current_track) {
+        const ct = snap.current_track;
+        singleProgressBar.style.width = `${ct.percent || 0}%`;
+        singleProgressStatus.textContent = ct.phase === "converting" ? "Converting..." : "Downloading";
+        singleProgressMeta.textContent = `${ct.percent || 0}%${ct.speed ? " • " + ct.speed : ""}${ct.eta ? " • ETA " + ct.eta : ""}`;
+      }
+      if (Array.isArray(snap.logs) && snap.logs.length) {
+        singleLogsPre.textContent = snap.logs.join("\n");
+        singleLogsPre.scrollTop = singleLogsPre.scrollHeight;
+      }
+
+      if (snap.status === "done") {
+        singleProgressBar.style.width = "100%";
+        singleProgressBar.classList.remove("bg-lagoon");
+        singleProgressBar.classList.add("bg-seafoam");
+        singleProgressStatus.textContent = "Complete";
+        singleProgressMeta.textContent = "100%";
+        singleDownloadBtn.disabled = false;
+        singleCancelBtn.disabled = true;
+        singleReadyFiles.innerHTML = "";
+        (snap.output_files || []).forEach((fn) => {
+          const a = document.createElement("a");
+          a.className = "pixel-btn bg-seafoam text-ocean-ink font-silk text-[11px] font-bold px-2.5 py-1";
+          a.href = `/api/file/${encodeURIComponent(snap.job_id)}/${encodeURIComponent(fn)}`;
+          a.download = fn;
+          a.textContent = `Save: ${fn}`;
+          singleReadyFiles.appendChild(a);
+        });
+        showToast("Download finished!");
+      } else if (snap.status === "cancelled" || snap.status === "error") {
+        singleProgressStatus.textContent = snap.status === "cancelled" ? "Cancelled" : "Error";
+        if (snap.error_message) showBanner(singleErrorBanner, snap.error_message);
+        singleDownloadBtn.disabled = false;
+        singleCancelBtn.disabled = true;
+      } else {
+        singleProgressBar.classList.remove("bg-seafoam");
+        singleProgressBar.classList.add("bg-lagoon");
+        singleCancelBtn.disabled = false;
+      }
+    }
+
+    singleDownloadBtn.addEventListener("click", async () => {
+      clearBanner(singleErrorBanner);
+      const url = singleUrlInput.value.trim();
+      if (!url) { showBanner(singleErrorBanner, "Paste a YouTube, Instagram, or TikTok URL first."); return; }
+      singleDownloadBtn.disabled = true;
+      singleReadyFiles.innerHTML = "";
+      singleLogsPre.textContent = "Starting download...";
+
+      try {
+        const res = await fetch("/api/download-single", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            url,
+            mode: selectedMode,
+            audio_format: selectedAudioFormat,
+            bitrate: selectedBitrate,
+            video_quality: selectedVideoQuality,
+            start_time: singleStartInput.value.trim(),
+            end_time: singleEndInput.value.trim(),
+            output_dir: singleOutputDir.value.trim(),
+            embed_thumbnail: singleThumbCheckbox.checked,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Could not start download.");
+        singleJobId = data.job_id;
+        if (singleES) singleES.close();
+        singleES = new EventSource(`/api/events/${singleJobId}`);
+        singleES.onmessage = (ev) => {
+          const msg = JSON.parse(ev.data);
+          if (msg.snapshot) applySingleSnapshot(msg.snapshot);
+          else if (msg.type === "track_progress") {
+            singleProgressBar.style.width = `${msg.percent || 0}%`;
+            singleProgressStatus.textContent = msg.phase === "converting" ? "Converting..." : "Downloading";
+            singleProgressMeta.textContent = `${msg.percent || 0}%${msg.speed ? " • " + msg.speed : ""}${msg.eta ? " • ETA " + msg.eta : ""}`;
+          } else if (msg.type === "log") {
+            singleLogsPre.textContent += (singleLogsPre.textContent ? "\n" : "") + msg.line;
+            singleLogsPre.scrollTop = singleLogsPre.scrollHeight;
+          }
+          if (["job_done", "job_cancelled", "job_error"].includes(msg.type)) {
+            singleES.close();
+            singleES = null;
+          }
+        };
+      } catch (err) {
+        showBanner(singleErrorBanner, err.message);
+        singleDownloadBtn.disabled = false;
+      }
+    });
+
+    singleCancelBtn.addEventListener("click", async () => {
+      if (singleJobId) await fetch(`/api/cancel/${singleJobId}`, { method: "POST" });
+    });
+
+    singleOpenFolderBtn.addEventListener("click", async () => {
+      const base = singleOutputDir.value.trim();
+      await fetch("/api/open-folder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: base ? `${base}/Single Downloads` : "" }),
+      });
+      showToast("Opened folder");
+    });
+
+    // ---------- TAB 2: PLAYLIST BATCH ----------
+    const plUrlInput = document.getElementById("plUrlInput");
+    const plInspectBtn = document.getElementById("plInspectBtn");
+    const plDownloadBtn = document.getElementById("plDownloadBtn");
+    const plBitrateSelect = document.getElementById("plBitrateSelect");
+    const plOutputDirInput = document.getElementById("plOutputDirInput");
+    const plOpenFolderBtn = document.getElementById("plOpenFolderBtn");
+    const plThumbCheckbox = document.getElementById("plThumbCheckbox");
+    const plErrorBanner = document.getElementById("plErrorBanner");
+    const plProgressCard = document.getElementById("plProgressCard");
+    const plDownloadZipBtn = document.getElementById("plDownloadZipBtn");
+    const plCancelBtn = document.getElementById("plCancelBtn");
+    const plOverallStat = document.getElementById("plOverallStat");
+    const plDoneStat = document.getElementById("plDoneStat");
+    const plSkipStat = document.getElementById("plSkipStat");
+    const plFailStat = document.getElementById("plFailStat");
+    const plOverallLabel = document.getElementById("plOverallLabel");
+    const plOverallPct = document.getElementById("plOverallPct");
+    const plOverallBar = document.getElementById("plOverallBar");
+    const plCurrentLabel = document.getElementById("plCurrentLabel");
+    const plCurrentMeta = document.getElementById("plCurrentMeta");
+    const plCurrentBar = document.getElementById("plCurrentBar");
+    const plTracksCard = document.getElementById("plTracksCard");
+    const plTitle = document.getElementById("plTitle");
+    const plSubtitle = document.getElementById("plSubtitle");
+    const plSearchInput = document.getElementById("plSearchInput");
+    const plSelectAllBtn = document.getElementById("plSelectAllBtn");
+    const plSelectNewBtn = document.getElementById("plSelectNewBtn");
+    const plDeselectAllBtn = document.getElementById("plDeselectAllBtn");
+    const plTracksList = document.getElementById("plTracksList");
+    const plLogsDetails = document.getElementById("plLogsDetails");
+    const plLogsPre = document.getElementById("plLogsPre");
+
+    let playlistInfo = null;
+    let selectedSet = new Set();
+    let trackRuntimeStatus = {};
+    let plJobId = null;
+    let plES = null;
+
+    document.getElementById("plPasteBtn").addEventListener("click", () => pasteInto(plUrlInput));
+
+    function updatePlBtnText() {
+      const br = plBitrateSelect.value;
+      if (playlistInfo && selectedSet.size > 0 && selectedSet.size < playlistInfo.tracks.length) {
+        plDownloadBtn.textContent = `Download ${selectedSet.size} (${br}k)`;
+      } else {
+        plDownloadBtn.textContent = `Download ${br}k MP3`;
+      }
+    }
+    plBitrateSelect.addEventListener("change", updatePlBtnText);
+
+    function plBadge(track) {
+      const rt = trackRuntimeStatus[String(track.index)];
+      if (rt) {
+        const st = rt.status;
+        if (st === "downloading") return { text: `${Math.round(rt.percent || 0)}%`, cls: "bg-sky-100 border-[#0284c7] text-[#0369a1]" };
+        if (st === "converting") return { text: "MP3...", cls: "bg-sky-100 border-[#0284c7] text-[#0369a1]" };
+        if (st === "done") return { text: "Done", cls: "bg-teal-100 border-[#0d9488] text-[#0f766e]" };
+        if (st === "skipped") return { text: "Skipped", cls: "bg-amber-100 border-[#d97706] text-[#92400e]" };
+        if (st === "failed") return { text: "Failed", cls: "bg-rose-100 border-coral text-rose-800" };
+        if (st === "cancelled") return { text: "Stopped", cls: "bg-rose-100 border-coral text-rose-800" };
+        if (st === "queued") return { text: "Queued", cls: "bg-shore-navy border-[#0e7490] text-ocean-muted" };
+      }
+      if (track.unavailable) return { text: "Unavailable", cls: "bg-rose-100 border-coral text-rose-800" };
+      if (track.already_downloaded) return { text: "Downloaded", cls: "bg-teal-100 border-[#0d9488] text-[#0f766e]" };
+      return { text: "Ready", cls: "bg-shore-navy border-[#0e7490] text-ocean-muted" };
+    }
+
+    function renderPlTracks() {
+      if (!playlistInfo) return;
+      const q = plSearchInput.value.trim().toLowerCase();
+      const tracks = playlistInfo.tracks.filter((t) => !q || t.title.toLowerCase().includes(q) || String(t.index).includes(q));
+      plTracksList.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      for (const t of tracks) {
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-[24px_40px_1fr_auto] sm:grid-cols-[24px_40px_1fr_60px_124px] items-center gap-2.5 px-3 py-2 text-[12.5px] hover:bg-[#d7f5f7]";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "bg-shore-navy border-2 border-[#0e7490] text-ocean-teal focus:ring-0";
+        cb.checked = selectedSet.has(t.index);
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedSet.add(t.index);
+          else selectedSet.delete(t.index);
+          updatePlBtnText();
+        });
+        const idxSpan = document.createElement("span");
+        idxSpan.className = "font-mono text-[11px] text-ocean-muted";
+        idxSpan.textContent = `#${t.index}`;
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "truncate font-medium text-ocean-ink";
+        titleSpan.title = t.title;
+        titleSpan.textContent = t.title;
+        const durSpan = document.createElement("span");
+        durSpan.className = "hidden sm:block font-mono text-[11px] text-ocean-muted text-right";
+        durSpan.textContent = t.duration_text || "";
+        const b = plBadge(t);
+        const tag = document.createElement("span");
+        tag.className = `justify-self-end px-2 py-0.5 border font-silk text-[10px] whitespace-nowrap ${b.cls}`;
+        tag.id = `pl-badge-${t.index}`;
+        tag.textContent = b.text;
+        row.append(cb, idxSpan, titleSpan, durSpan, tag);
+        frag.appendChild(row);
+      }
+      plTracksList.appendChild(frag);
+      updatePlBtnText();
+    }
+
+    function updatePlBadge(index) {
+      if (!playlistInfo) return;
+      const track = playlistInfo.tracks.find((t) => t.index === Number(index));
+      const el = document.getElementById(`pl-badge-${index}`);
+      if (!track || !el) return;
+      const b = plBadge(track);
+      el.className = `justify-self-end px-2 py-0.5 border font-silk text-[10px] whitespace-nowrap ${b.cls}`;
+      el.textContent = b.text;
+    }
+
+    plInspectBtn.addEventListener("click", async () => {
+      clearBanner(plErrorBanner);
+      const url = plUrlInput.value.trim();
+      if (!url) { showBanner(plErrorBanner, "Paste a YouTube playlist URL first."); return; }
+      plInspectBtn.disabled = true;
+      plInspectBtn.textContent = "Loading...";
+      try {
+        const res = await fetch("/api/inspect", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, output_dir: plOutputDirInput.value.trim() }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to load playlist.");
+        playlistInfo = data;
+        trackRuntimeStatus = {};
+        selectedSet = new Set(data.tracks.filter((t) => !t.unavailable).map((t) => t.index));
+        const doneCount = data.tracks.filter((t) => t.already_downloaded).length;
+        plTitle.textContent = data.title;
+        plSubtitle.textContent = `${data.tracks.length} track(s)` + (doneCount ? ` • ${doneCount} already downloaded` : "") + ` • ${data.target_dir}`;
+        plTracksCard.classList.remove("hidden");
+        renderPlTracks();
+      } catch (err) {
+        showBanner(plErrorBanner, err.message);
+      } finally {
+        plInspectBtn.disabled = false;
+        plInspectBtn.textContent = "Load Playlist";
+      }
+    });
+
+    function applyPlSnapshot(snap) {
+      plProgressCard.classList.remove("hidden");
+      const processed = snap.completed + snap.skipped + snap.failed;
+      const total = snap.total || 0;
+      const pct = total > 0 ? Math.round((processed / total) * 100) : 0;
+      plOverallStat.textContent = `${processed} / ${total}`;
+      plDoneStat.textContent = String(snap.completed);
+      plSkipStat.textContent = String(snap.skipped);
+      plFailStat.textContent = String(snap.failed);
+      plOverallPct.textContent = `${pct}%`;
+      plOverallBar.style.width = `${pct}%`;
+
+      if (snap.status === "running") {
+        plOverallLabel.textContent = `${snap.playlist_title || "Playlist"} (${snap.bitrate}k MP3)`;
+        plDownloadZipBtn?.classList.add("hidden");
+        plCancelBtn.disabled = false;
+        plDownloadBtn.disabled = true;
+      } else if (snap.status === "done") {
+        plOverallLabel.textContent = `Completed: ${snap.playlist_title || "Playlist"}`;
+        plCurrentLabel.textContent = "All selected tracks finished.";
+        plCurrentMeta.textContent = "";
+        plCurrentBar.style.width = "100%";
+        plCancelBtn.disabled = true;
+        plDownloadBtn.disabled = false;
+        if (plDownloadZipBtn && Array.isArray(snap.output_files) && snap.output_files.length > 0) {
+          plDownloadZipBtn.href = `/api/download-zip/${encodeURIComponent(snap.job_id)}`;
+          plDownloadZipBtn.classList.remove("hidden");
+        }
+        showToast("Playlist finished!");
+      } else if (snap.status === "cancelled") {
+        plOverallLabel.textContent = "Stopped";
+        plCurrentLabel.textContent = "Re-run anytime to resume from archive.";
+        plCurrentMeta.textContent = "";
+        plCancelBtn.disabled = true;
+        plDownloadBtn.disabled = false;
+      } else if (snap.status === "error") {
+        showBanner(plErrorBanner, snap.error_message || "Playlist download failed.");
+        plCancelBtn.disabled = true;
+        plDownloadBtn.disabled = false;
+      }
+
+      if (snap.current_track) {
+        const ct = snap.current_track;
+        plCurrentLabel.textContent = `[${ct.position}/${total}] ${ct.title}`;
+        plCurrentMeta.textContent = ct.phase === "converting"
+          ? `Converting to ${snap.bitrate}k MP3...`
+          : `${ct.percent || 0}%${ct.speed ? " • " + ct.speed : ""}${ct.eta ? " • ETA " + ct.eta : ""}`;
+        plCurrentBar.style.width = `${ct.percent || 0}%`;
+      }
+      if (snap.tracks_status) {
+        trackRuntimeStatus = snap.tracks_status;
+        Object.keys(trackRuntimeStatus).forEach(updatePlBadge);
+      }
+      if (Array.isArray(snap.logs) && snap.logs.length) {
+        plLogsPre.textContent = snap.logs.join("\n");
+        plLogsPre.scrollTop = plLogsPre.scrollHeight;
+      }
+    }
+
+    plDownloadBtn.addEventListener("click", async () => {
+      clearBanner(plErrorBanner);
+      const url = plUrlInput.value.trim();
+      if (!url) { showBanner(plErrorBanner, "Paste a YouTube playlist URL first."); return; }
+      const selectedIndices = playlistInfo ? Array.from(selectedSet).sort((a, b) => a - b) : null;
+      if (playlistInfo && selectedIndices.length === 0) {
+        showBanner(plErrorBanner, "Select at least one track.");
+        return;
+      }
+      plDownloadBtn.disabled = true;
+      plLogsDetails.open = true;
+      plLogsPre.textContent = "Starting playlist job...";
+      try {
+        const res = await fetch("/api/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            url,
+            bitrate: plBitrateSelect.value,
+            output_dir: plOutputDirInput.value.trim(),
+            selected_indices: selectedIndices,
+            embed_thumbnail: plThumbCheckbox.checked,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Could not start playlist download.");
+        plJobId = data.job_id;
+        if (plES) plES.close();
+        plES = new EventSource(`/api/events/${plJobId}`);
+        plES.onmessage = (ev) => {
+          const msg = JSON.parse(ev.data);
+          if (msg.snapshot) applyPlSnapshot(msg.snapshot);
+          else if (msg.type === "track_progress") {
+            plCurrentBar.style.width = `${msg.percent || 0}%`;
+            plCurrentMeta.textContent = msg.phase === "converting"
+              ? `Converting to ${plBitrateSelect.value}k MP3...`
+              : `${msg.percent || 0}%${msg.speed ? " • " + msg.speed : ""}${msg.eta ? " • ETA " + msg.eta : ""}`;
+            trackRuntimeStatus[String(msg.index)] = { ...(trackRuntimeStatus[String(msg.index)] || {}), status: msg.phase || "downloading", percent: msg.percent || 0 };
+            updatePlBadge(msg.index);
+          } else if (msg.type === "track_status") {
+            trackRuntimeStatus[String(msg.index)] = { ...(trackRuntimeStatus[String(msg.index)] || {}), status: msg.status, percent: msg.percent ?? 0 };
+            updatePlBadge(msg.index);
+          } else if (msg.type === "log") {
+            plLogsPre.textContent += (plLogsPre.textContent ? "\n" : "") + msg.line;
+            plLogsPre.scrollTop = plLogsPre.scrollHeight;
+          }
+          if (["job_done", "job_cancelled", "job_error"].includes(msg.type)) {
+            plES.close();
+            plES = null;
+          }
+        };
+      } catch (err) {
+        showBanner(plErrorBanner, err.message);
+        plDownloadBtn.disabled = false;
+      }
+    });
+
+    plCancelBtn.addEventListener("click", async () => { if (plJobId) await fetch(`/api/cancel/${plJobId}`, { method: "POST" }); });
+    plOpenFolderBtn.addEventListener("click", async () => {
+      const target = (playlistInfo && playlistInfo.target_dir) || plOutputDirInput.value.trim();
+      await fetch("/api/open-folder", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: target }) });
+      showToast("Opened folder");
+    });
+    plSearchInput.addEventListener("input", renderPlTracks);
+    plSelectAllBtn.addEventListener("click", () => { if (!playlistInfo) return; selectedSet = new Set(playlistInfo.tracks.filter((t) => !t.unavailable).map((t) => t.index)); renderPlTracks(); });
+    plSelectNewBtn.addEventListener("click", () => { if (!playlistInfo) return; selectedSet = new Set(playlistInfo.tracks.filter((t) => !t.unavailable && !t.already_downloaded).map((t) => t.index)); renderPlTracks(); });
+    plDeselectAllBtn.addEventListener("click", () => { selectedSet = new Set(); renderPlTracks(); });
+
+    // ---------- TAB 3: MEDIA VIEWER & HD THUMBNAILS ----------
+    const viewerUrlInput = document.getElementById("viewerUrlInput");
+    const viewerInspectBtn = document.getElementById("viewerInspectBtn");
+    const viewerErrorBanner = document.getElementById("viewerErrorBanner");
+    const viewerEmptyState = document.getElementById("viewerEmptyState");
+    const viewerResultCard = document.getElementById("viewerResultCard");
+    const viewerPreviewContainer = document.getElementById("viewerPreviewContainer");
+    const viewerPlatformChip = document.getElementById("viewerPlatformChip");
+    const viewerUploader = document.getElementById("viewerUploader");
+    const viewerTitle = document.getElementById("viewerTitle");
+    const kpiViews = document.getElementById("kpiViews");
+    const kpiLikes = document.getElementById("kpiLikes");
+    const kpiComments = document.getElementById("kpiComments");
+    const kpiDuration = document.getElementById("kpiDuration");
+    const viewerFormats = document.getElementById("viewerFormats");
+    const viewerThumbGrid = document.getElementById("viewerThumbGrid");
+    const viewerTags = document.getElementById("viewerTags");
+    const viewerDescription = document.getElementById("viewerDescription");
+    const copyTagsBtn = document.getElementById("copyTagsBtn");
+    const copyDescBtn = document.getElementById("copyDescBtn");
+
+    let currentViewerData = null;
+
+    document.getElementById("viewerPasteBtn").addEventListener("click", () => pasteInto(viewerUrlInput));
+
+    viewerInspectBtn.addEventListener("click", async () => {
+      clearBanner(viewerErrorBanner);
+      const url = viewerUrlInput.value.trim();
+      if (!url) { showBanner(viewerErrorBanner, "Paste a YouTube, Instagram, or TikTok URL first."); return; }
+      viewerInspectBtn.disabled = true;
+      viewerInspectBtn.textContent = "Inspecting...";
+      try {
+        const res = await fetch("/api/viewer", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Could not inspect media.");
+        currentViewerData = data;
+
+        viewerPreviewContainer.innerHTML = "";
+        if (data.embed_url) {
+          const ifr = document.createElement("iframe");
+          ifr.className = "w-full aspect-video pixel-inset bg-shore-deep";
+          ifr.src = data.embed_url;
+          ifr.allowFullscreen = true;
+          viewerPreviewContainer.appendChild(ifr);
+        } else if (data.thumbnail) {
+          const img = document.createElement("img");
+          img.className = "w-full aspect-video pixel-inset bg-shore-deep object-cover";
+          img.src = data.thumbnail;
+          img.alt = data.title;
+          viewerPreviewContainer.appendChild(img);
+        }
+
+        applyPlatformChip(viewerPlatformChip, data.platform);
+        viewerUploader.textContent = data.uploader ? `by ${data.uploader}` : "";
+        viewerTitle.textContent = data.title;
+        kpiViews.textContent = formatNum(data.view_count);
+        kpiLikes.textContent = formatNum(data.like_count);
+        kpiComments.textContent = formatNum(data.comment_count);
+        kpiDuration.textContent = `${data.duration_text || "—"} ${data.upload_date ? "• " + data.upload_date : ""}`;
+
+        const heights = (data.formats_summary && data.formats_summary.video_heights) || [];
+        const abrs = (data.formats_summary && data.formats_summary.audio_bitrates) || [];
+        viewerFormats.textContent =
+          (heights.length ? `Video: ${heights.map((h) => h + "p").join(", ")}` : "Video: N/A") +
+          (abrs.length ? ` | Audio up to ${Math.max(...abrs)} kbps` : "");
+
+        viewerThumbGrid.innerHTML = "";
+        (data.thumbnails || []).forEach((t) => {
+          const card = document.createElement("div");
+          card.className = "pixel-inset bg-shore-deep overflow-hidden flex flex-col";
+          const img = document.createElement("img");
+          img.className = "w-full aspect-video object-cover bg-shore-navy";
+          img.src = t.url;
+          img.loading = "lazy";
+          img.alt = t.resolution;
+          const meta = document.createElement("div");
+          meta.className = "px-2.5 py-2 flex items-center justify-between gap-2 text-[11px] text-ocean-muted";
+          const label = document.createElement("span");
+          label.className = "font-mono truncate";
+          label.textContent = t.resolution;
+          const dl = document.createElement("a");
+          dl.className = "pixel-btn bg-sand-gold text-ocean-ink font-silk text-[10px] font-bold px-2 py-0.5";
+          dl.href = `/api/thumbnail-proxy?url=${encodeURIComponent(t.url)}`;
+          dl.textContent = "Save";
+          meta.append(label, dl);
+          card.append(img, meta);
+          viewerThumbGrid.appendChild(card);
+        });
+
+        viewerTags.innerHTML = "";
+        if (data.tags && data.tags.length) {
+          data.tags.forEach((tag) => {
+            const span = document.createElement("span");
+            span.className = "px-2 py-0.5 bg-shore-deep border border-[#0e7490] font-mono text-[11px] text-ocean-ink";
+            span.textContent = tag;
+            viewerTags.appendChild(span);
+          });
+        } else {
+          viewerTags.innerHTML = '<span class="text-[12px] text-ocean-muted">No public tags listed.</span>';
+        }
+
+        viewerDescription.textContent = data.description || "No description.";
+        viewerEmptyState.classList.add("hidden");
+        viewerResultCard.classList.remove("hidden");
+      } catch (err) {
+        showBanner(viewerErrorBanner, err.message);
+      } finally {
+        viewerInspectBtn.disabled = false;
+        viewerInspectBtn.textContent = "Inspect Media";
+      }
+    });
+
+    document.getElementById("viewerSendToDlBtn").addEventListener("click", () => {
+      if (!currentViewerData) return;
+      singleUrlInput.value = currentViewerData.url || viewerUrlInput.value.trim();
+      applyPlatformChip(singlePlatformChip, detectPlatformClient(singleUrlInput.value));
+      switchTab("single");
+    });
+
+    document.getElementById("viewerSendToCommentsBtn").addEventListener("click", () => {
+      if (!currentViewerData) return;
+      document.getElementById("commentsUrlInput").value = currentViewerData.url || viewerUrlInput.value.trim();
+      switchTab("comments");
+    });
+
+    copyTagsBtn.addEventListener("click", () => {
+      if (currentViewerData && currentViewerData.tags) {
+        navigator.clipboard.writeText(currentViewerData.tags.join(", "));
+        showToast("Copied tags");
+      }
+    });
+    copyDescBtn.addEventListener("click", () => {
+      if (currentViewerData) {
+        navigator.clipboard.writeText(currentViewerData.description || "");
+        showToast("Copied description");
+      }
+    });
+
+    // ---------- TAB 4: COMMENT SEARCH ----------
+    const commentsUrlInput = document.getElementById("commentsUrlInput");
+    const commentsLimitSelect = document.getElementById("commentsLimitSelect");
+    const commentsSortSelect = document.getElementById("commentsSortSelect");
+    const commentsFetchBtn = document.getElementById("commentsFetchBtn");
+    const commentsErrorBanner = document.getElementById("commentsErrorBanner");
+    const commentsEmptyState = document.getElementById("commentsEmptyState");
+    const commentsResultCard = document.getElementById("commentsResultCard");
+    const commentsSearchInput = document.getElementById("commentsSearchInput");
+    const commentsTimestampOnly = document.getElementById("commentsTimestampOnly");
+    const commentsCountBadge = document.getElementById("commentsCountBadge");
+    const commentsList = document.getElementById("commentsList");
+    const exportCommentsTxtBtn = document.getElementById("exportCommentsTxtBtn");
+    const exportCommentsJsonBtn = document.getElementById("exportCommentsJsonBtn");
+
+    let allComments = [];
+
+    document.getElementById("commentsPasteBtn").addEventListener("click", () => pasteInto(commentsUrlInput));
+
+    function getFilteredComments() {
+      const q = commentsSearchInput.value.trim().toLowerCase();
+      const tsOnly = commentsTimestampOnly.checked;
+      return allComments.filter((c) => {
+        if (tsOnly && !c.has_timestamp) return false;
+        if (!q) return true;
+        return c.text.toLowerCase().includes(q) || c.author.toLowerCase().includes(q);
+      });
+    }
+
+    function renderComments() {
+      const q = commentsSearchInput.value.trim();
+      const filtered = getFilteredComments();
+      commentsCountBadge.textContent = `${filtered.length} / ${allComments.length}`;
+      commentsList.innerHTML = "";
+      if (!filtered.length) {
+        commentsList.innerHTML = '<div class="p-5 text-[12.5px] text-ocean-muted">No matching comments found.</div>';
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      filtered.forEach((c) => {
+        const item = document.createElement("div");
+        item.className = "p-3.5 flex gap-3 items-start hover:bg-[#d7f5f7]";
+
+        const avatar = document.createElement("div");
+        avatar.className = "w-8 h-8 bg-sand-gold text-ocean-ink border-2 border-[#050a14] flex items-center justify-center font-pixel text-[10px] shrink-0";
+        const cleanAuthor = (c.author || "A").replace(/^@/, "");
+        avatar.textContent = (cleanAuthor[0] || "A").toUpperCase();
+
+        const main = document.createElement("div");
+        main.className = "flex-1 min-w-0";
+
+        const head = document.createElement("div");
+        head.className = "flex flex-wrap items-center justify-between gap-2 mb-1";
+
+        const left = document.createElement("div");
+        const authorSpan = document.createElement("span");
+        authorSpan.className = "font-semibold text-[12.5px] text-ocean-teal";
+        authorSpan.textContent = c.author;
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "ml-2 font-mono text-[11px] text-ocean-muted";
+        metaSpan.textContent = `${c.time_text || ""}${c.like_count ? " • " + c.like_count + " likes" : ""}`;
+        left.append(authorSpan, metaSpan);
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "pixel-btn bg-shore-panel text-ocean-ink font-silk text-[10px] px-2.5 py-1";
+        copyBtn.type = "button";
+        copyBtn.textContent = "Copy Quote";
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(`${c.author}: "${c.text}"`);
+          showToast("Copied quote");
+        });
+        head.append(left, copyBtn);
+
+        const body = document.createElement("p");
+        body.className = "text-[12.5px] text-ocean-ink leading-relaxed whitespace-pre-wrap break-words";
+        body.innerHTML = highlightMatch(c.text, q);
+
+        main.append(head, body);
+        item.append(avatar, main);
+        frag.appendChild(item);
+      });
+      commentsList.appendChild(frag);
+    }
+
+    commentsFetchBtn.addEventListener("click", async () => {
+      clearBanner(commentsErrorBanner);
+      const url = commentsUrlInput.value.trim();
+      if (!url) { showBanner(commentsErrorBanner, "Paste a YouTube or TikTok URL first."); return; }
+      commentsFetchBtn.disabled = true;
+      commentsFetchBtn.textContent = "Fetching...";
+      try {
+        const res = await fetch("/api/comments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            url,
+            max_comments: Number(commentsLimitSelect.value),
+            sort: commentsSortSelect.value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to fetch comments.");
+        allComments = data.comments || [];
+        commentsEmptyState.classList.add("hidden");
+        commentsResultCard.classList.remove("hidden");
+        renderComments();
+      } catch (err) {
+        showBanner(commentsErrorBanner, err.message);
+      } finally {
+        commentsFetchBtn.disabled = false;
+        commentsFetchBtn.textContent = "Fetch";
+      }
+    });
+
+    commentsSearchInput.addEventListener("input", renderComments);
+    commentsTimestampOnly.addEventListener("change", renderComments);
+    exportCommentsTxtBtn.addEventListener("click", () => {
+      const lines = getFilteredComments().map((c) => `${c.author} (${c.like_count} likes):\n${c.text}\n`);
+      triggerTextDownload("comments.txt", lines.join("\n---\n"));
+    });
+    exportCommentsJsonBtn.addEventListener("click", () => {
+      triggerTextDownload("comments.json", JSON.stringify(getFilteredComments(), null, 2));
+    });
+
+    // ---------- TAB 5: TRANSCRIPT & SRT ----------
+    const subsUrlInput = document.getElementById("subsUrlInput");
+    const subsLangInput = document.getElementById("subsLangInput");
+    const subsFetchBtn = document.getElementById("subsFetchBtn");
+    const subsErrorBanner = document.getElementById("subsErrorBanner");
+    const subsEmptyState = document.getElementById("subsEmptyState");
+    const subsResultCard = document.getElementById("subsResultCard");
+    const subsSearchInput = document.getElementById("subsSearchInput");
+    const subsMetaBadge = document.getElementById("subsMetaBadge");
+    const subsCuesList = document.getElementById("subsCuesList");
+    const copyTranscriptBtn = document.getElementById("copyTranscriptBtn");
+    const downloadSrtBtn = document.getElementById("downloadSrtBtn");
+    const downloadTxtBtn = document.getElementById("downloadTxtBtn");
+
+    let currentSubsData = null;
+
+    document.getElementById("subsPasteBtn").addEventListener("click", () => pasteInto(subsUrlInput));
+
+    function renderCues() {
+      if (!currentSubsData) return;
+      const q = subsSearchInput.value.trim();
+      const qLow = q.toLowerCase();
+      const cues = (currentSubsData.cues || []).filter((c) => !qLow || c.text.toLowerCase().includes(qLow));
+      subsCuesList.innerHTML = "";
+      if (!cues.length) {
+        subsCuesList.innerHTML = `<div class="p-5 text-[12.5px] text-ocean-muted">${escapeHtml(currentSubsData.message || "No matching transcript lines.")}</div>`;
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      cues.forEach((c) => {
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-[88px_1fr] gap-3 px-3.5 py-2.5 items-baseline hover:bg-[#d7f5f7]";
+        const t = document.createElement("span");
+        t.className = "font-mono text-[11.5px] text-[#0369a1]";
+        t.textContent = c.start_text.split(",")[0];
+        const txt = document.createElement("span");
+        txt.className = "text-[12.5px] text-ocean-ink leading-relaxed";
+        txt.innerHTML = highlightMatch(c.text, q);
+        row.append(t, txt);
+        frag.appendChild(row);
+      });
+      subsCuesList.appendChild(frag);
+    }
+
+    subsFetchBtn.addEventListener("click", async () => {
+      clearBanner(subsErrorBanner);
+      const url = subsUrlInput.value.trim();
+      if (!url) { showBanner(subsErrorBanner, "Paste a YouTube video URL first."); return; }
+      subsFetchBtn.disabled = true;
+      subsFetchBtn.textContent = "Loading...";
+      try {
+        const res = await fetch("/api/subtitles", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, lang: subsLangInput.value.trim() || "en" }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Could not fetch transcript.");
+        currentSubsData = data;
+        subsMetaBadge.textContent = data.language_used
+          ? `${data.language_used}${data.is_auto ? " (Auto)" : ""} • ${(data.cues || []).length} lines`
+          : "No captions";
+        subsEmptyState.classList.add("hidden");
+        subsResultCard.classList.remove("hidden");
+        renderCues();
+      } catch (err) {
+        showBanner(subsErrorBanner, err.message);
+      } finally {
+        subsFetchBtn.disabled = false;
+        subsFetchBtn.textContent = "Extract";
+      }
+    });
+
+    subsSearchInput.addEventListener("input", renderCues);
+    copyTranscriptBtn.addEventListener("click", () => {
+      if (currentSubsData && currentSubsData.plain_text) {
+        navigator.clipboard.writeText(currentSubsData.plain_text);
+        showToast("Copied transcript");
+      }
+    });
+    downloadSrtBtn.addEventListener("click", () => {
+      if (currentSubsData && currentSubsData.srt) triggerTextDownload("subtitles.srt", currentSubsData.srt);
+    });
+    downloadTxtBtn.addEventListener("click", () => {
+      if (currentSubsData && currentSubsData.plain_text) triggerTextDownload("transcript.txt", currentSubsData.plain_text);
+    });
+
+    loadConfig();
+  </script>
+</body>
+</html>

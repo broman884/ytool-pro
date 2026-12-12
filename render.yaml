@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ytool-pro
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PUBLIC_MODE
+        value: "1"
+      - key: YTOOL_EDITION
+        value: "pro"
+      - key: PORT
+        value: "10000"
+      - key: SITE_URL
+        sync: false
